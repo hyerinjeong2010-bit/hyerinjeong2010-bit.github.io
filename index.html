@@ -28,7 +28,8 @@
   --ink-faint:#A89A83;
   --gold:#A9843F;
   --gold-soft:#C7A567;
-  --gold-line:rgba(169,132,63,.55);
+  --gold-line:#8E6A1E;
+  --gold-glow:#F5C25A;
   --olive:#7E8F45;
   --leaf:#9CB25C;
   --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",serif;
@@ -330,14 +331,24 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
   transition:opacity .5s ease .12s, transform .8s var(--ease) .12s, visibility 0s linear 0s}
 .dipper .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .dipper .lines path{
-  fill:none;stroke:var(--gold-line);stroke-width:1.05;
-  stroke-linecap:round;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
   opacity:0;
   transition:opacity .55s ease;
+  will-change:opacity;
 }
-.dipper .lines path.draw{opacity:1}
-.dipper .lines path.flow{animation:flow 7s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-26}}
+/* 금빛 기운 — 밝은 종이 위에서도 선이 잠기지 않도록 깔아 주는 은은한 길 */
+.dipper .lines path.glow{
+  stroke:var(--gold-glow);stroke-width:5.6;
+  filter:blur(2.1px);
+}
+.dipper .lines path.glow.draw{opacity:.6}
+/* 흐르는 점선 — 콩을 따라 살아 움직이는 금빛 올리브 별자리 점 */
+.dipper .lines path.core{
+  stroke:var(--gold-line);stroke-width:2;stroke-dasharray:1.9 6.1;
+}
+.dipper .lines path.core.draw{opacity:.94}
+.dipper .lines path.core.flow{animation:flow 5.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
 
 .node{
   position:absolute;left:var(--x);top:var(--y);
@@ -348,44 +359,61 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
   display:flex;flex-direction:column;align-items:center;
   -webkit-tap-highlight-color:transparent;
 }
+/* 콩 아래 종이 위 그림자 — 콩이 내려앉으면 짙고 작게, 떠오르면 넓고 옅게 */
+.node .pwrap{display:block;position:relative;width:100%}
+.node .psh{
+  position:absolute;left:50%;top:99%;width:63%;height:21%;
+  transform:translate(-50%,-50%);opacity:.9;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(84,60,22,.62) 0%,rgba(102,76,32,.4) 44%,rgba(112,84,36,.14) 70%,rgba(112,84,36,0) 100%);
+  animation:shadowSway var(--dur,4.8s) ease-in-out infinite;
+  animation-delay:var(--bob);
+  will-change:transform,opacity;
+}
 .node .pea{
   display:block;position:relative;width:100%;transform-origin:50% 50%;
-  animation:sway 4.8s ease-in-out infinite;
+  animation:sway var(--dur,4.8s) ease-in-out infinite;
   animation-delay:var(--bob);
-  filter:drop-shadow(0 4px 5px rgba(126,143,69,.24));
+  filter:drop-shadow(0 5px 5px rgba(106,80,34,.3));
   transition:filter .3s ease, transform .3s var(--ease-pop);
   will-change:transform;
 }
 /* 알마다 제 주기 — 박자가 조금씩 어긋나야 살아 있는 것처럼 보인다 */
-.node[data-sheet="book"] .pea{animation-duration:4.9s}
-.node[data-sheet="booklet"] .pea{animation-duration:4.4s}
-.node[data-sheet="process"] .pea{animation-duration:5.3s}
-.node[data-sheet="coloring"] .pea{animation-duration:4.6s}
-.node[data-sheet="character"] .pea{animation-duration:5.0s}
-.node[data-sheet="music"] .pea{animation-duration:4.3s}
-.node[data-sheet="author"] .pea{animation-duration:5.6s}
+.node[data-sheet="book"]{--dur:4.9s}
+.node[data-sheet="booklet"]{--dur:4.4s}
+.node[data-sheet="process"]{--dur:5.3s}
+.node[data-sheet="coloring"]{--dur:4.6s}
+.node[data-sheet="character"]{--dur:5.0s}
+.node[data-sheet="music"]{--dur:4.3s}
+.node[data-sheet="author"]{--dur:5.6s}
+@keyframes shadowSway{
+  0%,100%{transform:translate(-50%,-50%) translateX(-2%) scale(1.02,.98);opacity:.92}
+  25%{transform:translate(-50%,-50%) translateX(-.6%) scale(1.18,.88);opacity:.64}
+  50%{transform:translate(-50%,-50%) translateX(2.2%) scale(1.46,.68);opacity:.34}
+  75%{transform:translate(-50%,-50%) translateX(.8%) scale(1.22,.84);opacity:.6}
+}
 .node .pea img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 /* 금빛 숨결 — 콩 뒤에서 천천히 밝아졌다 어두워진다 */
 .node .pea::after{
   content:"";position:absolute;left:50%;top:50%;width:152%;height:152%;
   margin:-76% 0 0 -76%;border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(closest-side,rgba(255,240,190,.8) 0%,rgba(246,206,118,.3) 46%,rgba(246,206,118,0) 74%);
+  background:radial-gradient(closest-side,rgba(255,186,58,.9) 0%,rgba(240,154,34,.5) 44%,rgba(236,146,28,.18) 66%,rgba(236,146,28,0) 78%);
   opacity:.3;animation:halo 7.6s ease-in-out infinite;animation-delay:var(--halo,-.4s);
   will-change:opacity,transform;
 }
 /* 반짝임 — 네 갈래 별빛이 엇갈린 박자로 */
 .node .sp{
-  position:absolute;width:35%;aspect-ratio:1;pointer-events:none;
-  background:linear-gradient(158deg,#FFFBE9 0%,#F7D98E 44%,#DCA94A 100%);
+  position:absolute;width:38%;aspect-ratio:1;pointer-events:none;
+  background:linear-gradient(158deg,#FFF0BC 0%,#F8C44C 40%,#C58416 100%);
   clip-path:polygon(50% 0%,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0% 50%,43% 43%);
   opacity:0;transform:scale(.35) rotate(-8deg);
   animation:sparkle 5.8s ease-in-out infinite;animation-delay:var(--tw,0s);
-  filter:drop-shadow(0 0 4px rgba(255,214,124,.9));
+  filter:drop-shadow(0 0 5px rgba(255,190,64,.95)) drop-shadow(0 1px 1px rgba(150,96,14,.5));
   will-change:opacity,transform;
 }
-.node .sp.s1{right:-7%;top:-17%}
-.node .sp.s2{left:-12%;bottom:0;width:23%;animation-delay:calc(var(--tw,0s) - 1.9s)}
-.node .sp.s3{right:3%;bottom:-10%;width:17%;animation-delay:calc(var(--tw,0s) - 3.3s)}
+.node .sp.s1{right:-8%;top:-18%}
+.node .sp.s2{left:-13%;bottom:0;width:25%;animation-delay:calc(var(--tw,0s) - 1.9s)}
+.node .sp.s3{right:3%;bottom:-10%;width:19%;animation-delay:calc(var(--tw,0s) - 3.3s)}
 @keyframes sway{
   0%{transform:translate(-6.5%,1.5%) rotate(-8deg)}
   25%{transform:translate(-2%,-9%) rotate(-2.5deg)}
@@ -394,28 +422,30 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
   100%{transform:translate(-6.5%,1.5%) rotate(-8deg)}
 }
 @keyframes halo{
-  0%,100%{opacity:.16;transform:scale(.9)}
-  44%{opacity:.72;transform:scale(1.07)}
-  70%{opacity:.28;transform:scale(.97)}
+  0%,100%{opacity:.2;transform:scale(.92)}
+  44%{opacity:.95;transform:scale(1.1)}
+  70%{opacity:.42;transform:scale(.98)}
 }
 @keyframes sparkle{
   0%,100%{opacity:0;transform:scale(.3) rotate(-10deg)}
-  28%{opacity:0;transform:scale(.4) rotate(-5deg)}
-  38%{opacity:.95;transform:scale(1.06) rotate(2deg)}
-  48%{opacity:.3;transform:scale(.6) rotate(6deg)}
-  58%{opacity:.85;transform:scale(.92) rotate(9deg)}
-  70%{opacity:0;transform:scale(.35) rotate(13deg)}
+  26%{opacity:0;transform:scale(.4) rotate(-5deg)}
+  38%{opacity:1;transform:scale(1.12) rotate(2deg)}
+  48%{opacity:.34;transform:scale(.62) rotate(6deg)}
+  58%{opacity:.92;transform:scale(.96) rotate(9deg)}
+  72%{opacity:0;transform:scale(.35) rotate(13deg)}
 }
 .node:hover .pea,
-.node:focus-visible .pea{filter:drop-shadow(0 7px 9px rgba(126,143,69,.36)) brightness(1.04)}
+.node:focus-visible .pea{filter:drop-shadow(0 8px 9px rgba(106,80,34,.42)) brightness(1.05)}
 .node:focus{outline:none}
 .node:focus-visible .pea{outline:2px dashed rgba(169,132,63,.7);outline-offset:5px;border-radius:50%}
 .node .lbl{
-  display:block;margin-top:clamp(5px,.9vh,9px);white-space:nowrap;
+  display:block;position:relative;z-index:2;margin-top:clamp(5px,.9vh,9px);white-space:nowrap;
+  padding:1px 7px 2px;border-radius:99px;
   font-size:clamp(9.5px,1.02vw,12px);letter-spacing:.05em;color:#6E6047;
   opacity:0;transform:translateY(3px);
   transition:opacity .45s ease,transform .45s var(--ease);
   text-shadow:0 1px 0 rgba(255,255,255,.55);
+  background:radial-gradient(closest-side,rgba(251,244,229,.9) 58%,rgba(251,244,229,.62) 80%,rgba(251,244,229,0) 100%);
 }
 .node .lbl i{
   font-style:normal;font-variant-numeric:tabular-nums;
@@ -734,11 +764,12 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
 @media (max-width:340px){
   .hint{font-size:12px;padding:0 46px 0 4px}
   .sack{width:44px;right:8px}
+  .node .lbl{padding:1px 3px 2px}
 }
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
-  .art .leaf,.art .base.closed,.node .pea,.node .sp{animation:none!important}
+  .art .leaf,.art .base.closed,.node .pea,.node .psh,.node .sp{animation:none!important}
   .node .sp,.node .pea::after{opacity:0!important}
   .dipper .lines path.flow{animation:none!important}
   body.opened .plant{transition:none}
@@ -798,70 +829,91 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
 
     <button class="node" type="button" data-sheet="book" style="--bob:-.2s;--tw:-.3s;--halo:-1.1s"
             aria-haspopup="dialog" aria-label="01 그림책 — 《완두콩의 여행》 플립북 보기">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>01</i>그림책</span>
     </button>
 
     <button class="node" type="button" data-sheet="booklet" style="--bob:-1.1s;--tw:-1.6s;--halo:-2.7s"
             aria-haspopup="dialog" aria-label="02 소책자 — 나눔 소책자 보기">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>02</i>소책자</span>
     </button>
 
     <button class="node" type="button" data-sheet="process" style="--bob:-2.3s;--tw:-2.9s;--halo:-3.6s"
             aria-haspopup="dialog" aria-label="03 제작과정 — 책을 만든 이야기">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>03</i>제작과정</span>
     </button>
 
     <button class="node" type="button" data-sheet="coloring" style="--bob:-3.4s;--tw:-4.2s;--halo:-.6s"
             aria-haspopup="dialog" aria-label="04 색칠놀이 — 우비콩 색칠 도안">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>04</i>색칠놀이</span>
     </button>
 
     <button class="node" type="button" data-sheet="character" style="--bob:-4.6s;--tw:-5.1s;--halo:-4.4s"
             aria-haspopup="dialog" aria-label="05 우비콩 — 캐릭터와 굿즈">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>05</i>우비콩</span>
     </button>
 
     <button class="node" type="button" data-sheet="music" style="--bob:-.8s;--tw:-2.1s;--halo:-5.2s"
             aria-haspopup="dialog" aria-label="06 음악·영상 — 열일곱의 노래">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>06</i>음악·영상</span>
     </button>
 
     <button class="node" type="button" data-sheet="author" style="--bob:-5.5s;--tw:-3.8s;--halo:-6.1s"
             aria-haspopup="dialog" aria-label="07 작가 소개 — 혜린">
-      <span class="pea">
-        <picture><source srcset="assets/pea-star.webp" type="image/webp">
-        <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
-        <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+      <span class="pwrap">
+        <span class="psh" aria-hidden="true"></span>
+        <span class="pea">
+          <picture><source srcset="assets/pea-star.webp" type="image/webp">
+          <img src="assets/pea-star.png" alt="" width="440" height="386"></picture>
+          <i class="sp s1" aria-hidden="true"></i><i class="sp s2" aria-hidden="true"></i><i class="sp s3" aria-hidden="true"></i>
+        </span>
       </span>
       <span class="lbl"><i>07</i>작가 소개</span>
     </button>
@@ -1125,39 +1177,80 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
   var flights = [];
 
   /* ---------------- 북두칠성 연결선 ---------------- */
-  function buildLines(){
+  /* 선의 양 끝은 흔들리는 완두콩의 중심을 매 프레임 따라간다 —
+     콩이 살랑이면 별자리 선도 같이 늘었다 줄었다 하며 살아 움직인다 */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var lineSegs = [];
+  var lineRAF = 0;
+
+  function updateLinesGeometry(){
     var rect = dipper.getBoundingClientRect();
-    if (!rect.width) return;
-    linesSvg.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
-    linesSvg.innerHTML = '';
+    if (!rect.width || !rect.height) return;
+    var vb = '0 0 ' + rect.width.toFixed(1) + ' ' + rect.height.toFixed(1);
+    if (linesSvg.getAttribute('viewBox') !== vb) linesSvg.setAttribute('viewBox', vb);
     var pts = nodes.map(function(n){
-      var r = n.getBoundingClientRect();
-      var pea = n.querySelector('.pea').getBoundingClientRect();
-      return { x: r.left - rect.left + r.width / 2, y: r.top - rect.top + pea.height / 2 };
+      var r = n.querySelector('.pea').getBoundingClientRect();
+      return { x: r.left - rect.left + r.width / 2, y: r.top - rect.top + r.height / 2 };
     });
-    SEGMENTS.forEach(function(seg, i){
-      var a = pts[seg[0]], b = pts[seg[1]];
-      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1));
-      p.setAttribute('stroke-dasharray', '1.2 5.2');
-      p.style.transitionDelay = (i * 0.075) + 's';
-      linesSvg.appendChild(p);
+    lineSegs.forEach(function(L){
+      var a = pts[L.a], b = pts[L.b];
+      var d = 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'L' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+      L.glow.setAttribute('d', d);
+      L.core.setAttribute('d', d);
     });
   }
 
+  function buildLines(){
+    if (!lineSegs.length) {
+      var rect = dipper.getBoundingClientRect();
+      if (!rect.width) return;
+      linesSvg.setAttribute('viewBox', '0 0 ' + rect.width.toFixed(1) + ' ' + rect.height.toFixed(1));
+      linesSvg.innerHTML = '';
+      SEGMENTS.forEach(function(seg, i){
+        var glow = document.createElementNS(SVGNS, 'path');
+        glow.setAttribute('class', 'glow');
+        glow.style.transitionDelay = (i * 0.075) + 's';
+        var core = document.createElementNS(SVGNS, 'path');
+        core.setAttribute('class', 'core');
+        core.style.transitionDelay = (i * 0.075) + 's';
+        linesSvg.appendChild(glow);
+        linesSvg.appendChild(core);
+        lineSegs.push({ a: seg[0], b: seg[1], glow: glow, core: core });
+      });
+    }
+    updateLinesGeometry();
+  }
+
   function showLines(){
-    var paths = linesSvg.querySelectorAll('path');
-    Array.prototype.forEach.call(paths, function(p, i){
+    lineSegs.forEach(function(L, i){
       setTimeout(function(){
-        p.classList.add('draw');
-        if (!reduce) p.classList.add('flow');
+        if (!opened) return;
+        L.glow.classList.add('draw');
+        L.core.classList.add('draw');
+        if (!reduce) L.core.classList.add('flow');
       }, 40 + i * 80);
     });
   }
   function hideLines(){
-    Array.prototype.forEach.call(linesSvg.querySelectorAll('path'), function(p){
-      p.classList.remove('draw', 'flow');
+    lineSegs.forEach(function(L){
+      L.glow.classList.remove('draw');
+      L.core.classList.remove('draw', 'flow');
     });
+  }
+
+  /* 열려 있는 동안 매 프레임 선 끝을 다시 맞춘다 (reduced-motion 이면 멈춤) */
+  function trackLines(){
+    if (reduce || lineRAF) return;
+    var tick = function(){
+      lineRAF = 0;
+      if (!opened || reduce) return;
+      updateLinesGeometry();
+      lineRAF = requestAnimationFrame(tick);
+    };
+    lineRAF = requestAnimationFrame(tick);
+  }
+  function untrackLines(){
+    if (lineRAF) { cancelAnimationFrame(lineRAF); lineRAF = 0; }
   }
 
   /* ---------------- 열기 / 닫기 ---------------- */
@@ -1189,16 +1282,14 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
     if (!opened) return;
     nodes.forEach(function(n){ n.style.top = ''; });
     var safe = head.getBoundingClientRect().bottom + 10;
-    var moved = false;
     nodes.forEach(function(n){
       var top = highestTop(n.querySelector('.pea'));
       if (top < safe) {
         var cur = parseFloat(getComputedStyle(n).top) || 0;
         n.style.top = (cur + (safe - top)) + 'px';
-        moved = true;
       }
     });
-    if (moved) buildLines();
+    updateLinesGeometry();
   }
 
   var opened = false;
@@ -1268,6 +1359,7 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
     buildLines();
     flyOut();
     showLines();
+    trackLines();
     if (!silent) live.textContent = '콩깍지가 벌어지고, 일곱 개의 이야기가 북두칠성처럼 펼쳐졌습니다.';
     setTimeout(function(){
       if (opened) nodes[0].focus({ preventScroll: true });
@@ -1278,6 +1370,7 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
   function closeConstellation(focusPod){
     if (!opened) return;
     opened = false;
+    untrackLines();
     flyBack();
     hideLines();
     body.classList.remove('opened');
@@ -1499,8 +1592,8 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function(){
       if (opened) nodes.forEach(function(n){ n.style.top = ''; });
-      buildLines();
-      if (opened) { showLines(); guardHeader(); }
+      updateLinesGeometry();
+      if (opened) guardHeader();
     }, 180);
   });
 
