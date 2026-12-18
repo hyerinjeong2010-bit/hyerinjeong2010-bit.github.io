@@ -11,12 +11,17 @@
 
 1. **홈(닫힌 콩깍지)** — 크림 수채화 종이 위에 표지의 `완두콩의 여행` 제목, 가운데 콩깍지와 우비콩.
    잎 세 장이 아주 천천히 흔들립니다. 아래에 `콩깍지를 눌러 이야기를 열어 보세요`.
-2. **열림(북두칠성)** — 콩깍지가 벌어지며 왼쪽 위 로고 아래로 올라가 작아지고, 로고 옆에는
-   `우리의 여행에 함께해 주셔서 감사합니다 / 오디세이학교 12기 혜린 드림` 인사가 조용히 나타납니다.
+   `우리의 여행에 함께해 주셔서 감사합니다 / 오디세이학교 12기 혜린 드림` 인사는 홈에서도 로고 옆에 늘 함께 있습니다
+   (로고 중심은 그대로, 넓은 화면에서는 로고 오른쪽, 좁은 화면에서는 로고 아래 가운데).
+2. **열림(북두칠성)** — 콩깍지가 벌어지며 왼쪽 위 로고 아래로 올라가 작아지고, 로고 옆의 인사는 그대로 남습니다.
    일곱 알이 콩깍지에서 튀어나와 커지며 북두칠성 자리에 앉고, 금색 점선이 이어집니다.
    앉은 뒤에는 알마다 제 박자로 살랑이며 흔들리고, 금빛 숨결과 네 갈래 별빛이 반짝입니다.
    알은 어떤 순간에도 로고·인사 위로 올라가지 않습니다(머리글 아래 안전선).
-3. **이야기 창(오버레이)** — 같은 크림·골드 톤. 왼쪽 위 로고는 창 위에서도 눌러집니다(어디서든 홈으로).
+3. **이야기 창(오버레이)** — 같은 크림·골드 톤. 인사는 창이 열려도 사라지지 않고, 창은 머리글 아래에서 열립니다.
+   왼쪽 위 로고는 창 위에서도 눌러집니다(어디서든 홈으로).
+4. **자루 속 완두콩(QR)** — 오른쪽 아래의 `QR` 딱지가 달린 자루 단추(한 알이 빼꼼 움직임)를 누르면
+   `핸드폰으로 찍어서 보기` QR 창이 열립니다. QR은 `https://hyerinjeong2010-bit.github.io/` 를 담고 있으며,
+   주소(`hyerinjeong2010-bit.github.io`)와 닫기(×·바깥 누름·ESC)를 함께 둡니다. 이야기 창이 열린 동안에는 자루 단추가 조용히 숨습니다.
 
 ## 폴더 구성
 
@@ -37,6 +42,8 @@ woobikong_web/
 │   ├── yeolilgop-song.mp3     〈열일곱의 노래〉 2분 46초
 │   ├── spread-truck.jpg / spread-sunset.jpg   제작과정 원화 예시
 │   ├── hyerin-pea.jpg         작가 소개 액자 자리
+│   ├── sack-peek.png/.webp    자루에서 빼꼼 내민 완두콩 (QR 단추, 모형 사진에서 오려낸 투명 그림)
+│   ├── qr-site.svg            전시 웹 주소 QR (qrcode로 미리 만든 SVG — 외부 의존 없음)
 │   └── truck.png/.webp        (이전 트럭 시안용 — 지금 화면에서는 쓰지 않음)
 └── README.md
 ```
@@ -58,6 +65,31 @@ woobikong_web/
   레티나(2배) 화면에서 Heyzine 뷰어가 책을 절반 크기로 그리는 경우가 있어, 배율 1.5 이상에서는 iframe을
   2배로 잡고 0.5로 줄여 그리는 보정(`.flip.hidpi`)을 넣었습니다.
 - 그림을 바꾸려면 `assets/` 안의 같은 이름 파일을 덮어쓰면 됩니다.
+
+## QR을 다시 만들어야 할 때
+
+`assets/qr-site.svg` 는 Python `qrcode`(ERROR_CORRECT_Q, 조용한 여백 3칸)로 만든 정사각 SVG입니다.
+주소가 바뀌면 아래처럼 같은 방식으로 다시 만들고, 휴대폰 카메라나 OpenCV `QRCodeDetector`로 실제로 읽히는지 확인합니다.
+
+```python
+import qrcode
+URL='https://hyerinjeong2010-bit.github.io/'
+qr=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q, border=0); qr.add_data(URL); qr.make(fit=True)
+m=qr.get_matrix(); n=len(m); b=3; size=n+b*2
+parts=[]
+for y,row in enumerate(m):
+    x=0
+    while x<n:
+        if row[x]:
+            x0=x
+            while x<n and row[x]: x+=1
+            parts.append(f"M{x0+b} {y+b}h{x-x0}v1h-{x-x0}z")
+        else: x+=1
+open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="1000" height="1000" shape-rendering="crispEdges"><rect width="{size}" height="{size}" fill="#FFFDF7"/><path d="{"".join(parts)}" fill="#3A3024"/></svg>')
+```
+
+자루 그림(`sack-peek.png/.webp`)은 2026-12-10 ‘자루 빼꼼 완두콩’ 키링 시안(`downloads/sack_peek_acrylic_mockup.png`)의
+그림을 그대로 살려, 파란 단색 배경으로 분리한 뒤 투명 PNG로 오려낸 것입니다.
 
 ## 그림 조각을 다시 뽑아야 할 때
 
@@ -87,6 +119,21 @@ woobikong_web/
 - ESC · 바깥 누름 · 닫기 버튼, Tab 포커스 가둠, 포커스 되돌림, `#book`~`#author` 주소 열기
 - 홈에서는 완두콩 일곱 알이 Tab 순서에 끼지 않도록 `visibility:hidden` 처리 (Tab 순서: 로고 → 소리 → 콩깍지)
 - `prefers-reduced-motion` 에서는 잎 흔들림·비행·반짝임 없이 바로 펼쳐진 상태로 표시
+
+## 2026-12-19 추가 확인 (Chromium 헤드리스)
+
+- **감사 인사 상시 노출**: 1180×820 · 1366×1024 · 820×1180 · 768×1024 · 1024×768 · 844×390 · 390×844 · 360×740 · 375×667 · 320×640
+  — 홈(닫힘)·열림 모두 인사가 보이고 화면 밖으로 나가지 않으며, 로고와 겹치지 않음(넓은 화면은 로고 옆, 560px 이하·좁은 홈은 로고 아래)
+- **머리글 안전선**: 열림 상태에서 알마다 흔들림 한 주기를 48등분해 가장 높은 순간을 재도, 7알 모두 `머리글 아래 + 10px`
+  안전선을 지킴 (10개 화면 크기 위반 0). 안전선 위험을 강제로 만들면 `guardHeader()`가 알을 내려 다시 지킴
+- **자루 QR 단추**: 홈·열림 모두 오른쪽 아래에 보이고, 콩깍지·잎·안내 문구(실제 글자 범위)·이야기 이름표·yiruri studio와
+  겹침 0. 이야기 창이 열리면 단추는 숨음
+- **QR 창**: 열리면 QR이 실제로 렌더링되고, 화면을 캡처해 OpenCV `QRCodeDetector`로 읽으면
+  `https://hyerinjeong2010-bit.github.io/` 로 정확히 해독됨(10개 화면 크기 모두). ESC · 바깥 누름 · × 로 닫힘,
+  닫으면 자루 단추로 포커스 복귀, Tab은 창 안에 머묾. 짧은 가로 화면(높이 520px 이하)은 좌우 2단으로 접힘
+- **이야기 창**: 인사를 숨기지 않고, 창은 머리글 아래에서 열림(머리글·인사와 카드 겹침 0). 일곱 이야기·플립북 iframe·
+  색칠 PDF 내려받기·〈열일곱의 노래〉(166.2초)·`#music` 주소 열기·로고→홈 복귀·reduced-motion 모두 정상, 콘솔 오류 0 · 같은 주소 404 0
+  (헤드리스 환경에서는 외부 Heyzine iframe만 네트워크 밖)
 
 ## 다음에 할 일
 
