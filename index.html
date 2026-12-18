@@ -264,12 +264,20 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
 }
 .node .pea{
   display:block;position:relative;width:100%;transform-origin:50% 50%;
-  animation:sway 6.6s ease-in-out infinite;
+  animation:sway 4.8s ease-in-out infinite;
   animation-delay:var(--bob);
   filter:drop-shadow(0 4px 5px rgba(126,143,69,.24));
   transition:filter .3s ease, transform .3s var(--ease-pop);
   will-change:transform;
 }
+/* 알마다 제 주기 — 박자가 조금씩 어긋나야 살아 있는 것처럼 보인다 */
+.node[data-sheet="book"] .pea{animation-duration:4.9s}
+.node[data-sheet="booklet"] .pea{animation-duration:4.4s}
+.node[data-sheet="process"] .pea{animation-duration:5.3s}
+.node[data-sheet="coloring"] .pea{animation-duration:4.6s}
+.node[data-sheet="character"] .pea{animation-duration:5.0s}
+.node[data-sheet="music"] .pea{animation-duration:4.3s}
+.node[data-sheet="author"] .pea{animation-duration:5.6s}
 .node .pea img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 /* 금빛 숨결 — 콩 뒤에서 천천히 밝아졌다 어두워진다 */
 .node .pea::after{
@@ -293,11 +301,11 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
 .node .sp.s2{left:-12%;bottom:0;width:23%;animation-delay:calc(var(--tw,0s) - 1.9s)}
 .node .sp.s3{right:3%;bottom:-10%;width:17%;animation-delay:calc(var(--tw,0s) - 3.3s)}
 @keyframes sway{
-  0%{transform:translate(-4%,0) rotate(-3.8deg)}
-  26%{transform:translate(-1%,-7%) rotate(-1.2deg)}
-  52%{transform:translate(4.6%,-11.5%) rotate(3.6deg)}
-  78%{transform:translate(1.4%,-4.6%) rotate(.9deg)}
-  100%{transform:translate(-4%,0) rotate(-3.8deg)}
+  0%{transform:translate(-6.5%,1.5%) rotate(-8deg)}
+  25%{transform:translate(-2%,-9%) rotate(-2.5deg)}
+  50%{transform:translate(6.5%,-17%) rotate(7.5deg)}
+  75%{transform:translate(2.5%,-7%) rotate(1.5deg)}
+  100%{transform:translate(-6.5%,1.5%) rotate(-8deg)}
 }
 @keyframes halo{
   0%,100%{opacity:.16;transform:scale(.9)}
@@ -1013,6 +1021,29 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
   }
 
   /* ---------------- 열기 / 닫기 ---------------- */
+  /* 흔들리는 한 주기 전체에서 가장 높이 올라간 순간의 윗끝 —
+     한 프레임만 보고 자리를 잡으면, 크게 흔들리는 순간 머리글을 스칠 수 있다 */
+  function highestTop(pea){
+    var minTop = pea.getBoundingClientRect().top;
+    var anims = pea.getAnimations ? pea.getAnimations() : [];
+    for (var i = 0; i < anims.length; i++) {
+      var t = anims[i].effect && anims[i].effect.getComputedTiming ? anims[i].effect.getComputedTiming() : null;
+      if (!t || !(t.duration > 0) || !isFinite(t.duration)) continue;
+      var prev = anims[i].currentTime;
+      try {
+        var start = Math.max(0, Number(t.delay) || 0);
+        for (var k = 0; k <= 24; k++) {
+          anims[i].currentTime = start + t.duration * k / 24;
+          var top = pea.getBoundingClientRect().top;
+          if (top < minTop) minTop = top;
+        }
+      } catch (e) {}
+      if (prev !== null && prev !== undefined) anims[i].currentTime = prev;
+      break;
+    }
+    return minTop;
+  }
+
   /* 머리글(로고·인사) 아래로 콩이 올라가지 않도록 실제 측정으로 한 번 더 지킨다 */
   function guardHeader(){
     if (!opened) return;
@@ -1020,10 +1051,10 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
     var safe = head.getBoundingClientRect().bottom + 10;
     var moved = false;
     nodes.forEach(function(n){
-      var pea = n.querySelector('.pea').getBoundingClientRect();
-      if (pea.top < safe) {
+      var top = highestTop(n.querySelector('.pea'));
+      if (top < safe) {
         var cur = parseFloat(getComputedStyle(n).top) || 0;
-        n.style.top = (cur + (safe - pea.top)) + 'px';
+        n.style.top = (cur + (safe - top)) + 'px';
         moved = true;
       }
     });

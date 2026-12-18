@@ -72,6 +72,9 @@ woobikong_web/
 - **머리글 안전선**: `body.opened` 의 `--head-bottom` = 로고 위쪽 여백 + 로고 높이(너비×0.4992).
   별자리 영역(`body.opened .dipper`)의 `top` 이 이 값에서 시작하고, 스크립트의 `guardHeader()` 가
   실제 측정으로 한 번 더 확인해 어떤 알도 머리글 아래로 내려앉힙니다.
+- **완두콩 흔들림**: `.node .pea` 의 `@keyframes sway`(좌우 −6.5~+6.5%, 위로 −17%, 회전 −8°~+7.5°)와
+  알마다 다른 주기 `.node[data-sheet="..."] .pea{animation-duration: 4.3~5.6s}`. 흔들림을 키워도 안전선은 그대로 지켜집니다 —
+  `guardHeader()` 는 가드를 걸 때 한 주기 전체를 24등분해 훑어, 가장 높이 올라간 순간의 윗끝을 기준으로 알을 내립니다.
 
 ## 확인한 것 (Chromium 헤드리스, 2026-12-17)
 
