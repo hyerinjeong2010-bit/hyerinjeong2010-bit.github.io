@@ -5,7 +5,7 @@
 북두칠성처럼 펼쳐집니다. 완두콩 하나를 누르면 그 이야기가 크림·골드 톤의 창으로 열립니다.
 
 - 외부 라이브러리·외부 웹폰트 요청을 쓰지 않습니다. `index.html` + `assets/` 만 있으면 어디서든 그대로 동작합니다.
-  크레딧(`제작 · Directed by yiruri studio`) 글씨체만 `assets/fonts/` 로컬 woff2(OFL)로 들어 있습니다 — 오프라인 미니앱에서도 같은 글씨.
+  크레딧(`제작 · Directed by yiruri studio`) 글씨체만 `assets/fonts/` 로컬 woff(OFL)로 들어 있습니다 — 오프라인 미니앱에서도 같은 글씨.
 - 표지 그림 한 장에서 투명 PNG/WebP 조각을 뽑아 쓰기 때문에, 그림체와 색이 책과 정확히 같습니다.
 
 ## 화면 흐름
@@ -66,8 +66,8 @@ woobikong_web/
 │   ├── sack-peek.png/.webp    자루에서 빼꼼 내민 완두콩 (QR 단추, 모형 사진에서 오려낸 투명 그림)
 │   ├── qr-site.svg            전시 웹 주소 QR (qrcode로 미리 만든 SVG — 외부 의존 없음)
 │   ├── fonts/                 크레딧 전용 로컬 글씨체 (OFL)
-│   │   ├── cormorant-garamond-italic-latin.woff2   Cormorant Garamond Italic, 가변 300~700 (39KB)
-│   │   ├── gowun-batang-credit-ko.woff2            Gowun Batang 400, `제작`·가운뎃점 글자만 추린 서브셋 (1.3KB)
+│   │   ├── cormorant-garamond-italic-latin.woff   Cormorant Garamond Italic, 가변 300~700 (49KB)
+│   │   ├── gowun-batang-credit-ko.woff            Gowun Batang 400, `제작`·가운뎃점 글자만 추린 서브셋 (1.8KB)
 │   │   └── OFL-CormorantGaramond.txt / OFL-GowunBatang.txt   라이선스 원문
 │   └── truck.png/.webp        (이전 트럭 시안용 — 지금 화면에서는 쓰지 않음)
 └── README.md
@@ -268,7 +268,7 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 ## 2026-12-19 추가 확인 ⑦ — 크레딧 문구·서체 변경 (`제작 · Directed by yiruri studio`)
 
 - **문구**: `<div class="credit">` 내용을 `yiruri studio` → `제작 · Directed by yiruri studio`로 변경. 스팬 구성은 `.cr-ko`(제작) · `.cr-dot`(·) · `.cr-by`(Directed by) · `.cr-studio`(yiruri studio), `textContent` = `제작 · Directed by yiruri studio`.
-- **서체(로컬 woff2, 외부 요청 0)**: 영문은 `Cormorant Garamond` Italic 가변(300~700) `assets/fonts/cormorant-garamond-italic-latin.woff2`(39KB), 한글 `제작`은 `Gowun Batang` 400 `assets/fonts/gowun-batang-credit-ko.woff2`(1.3KB 서브셋 — `제작· ` 글자만). 폴백 `Georgia, "Times New Roman", serif` / `"Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif`. 두 파일 모두 OFL 라이선스 원문을 `assets/fonts/`에 함께 둠.
+- **서체(로컬 woff, 외부 요청 0)**: 영문은 `Cormorant Garamond` Italic 가변(300~700) `assets/fonts/cormorant-garamond-italic-latin.woff`(49KB), 한글 `제작`은 `Gowun Batang` 400 `assets/fonts/gowun-batang-credit-ko.woff`(1.8KB 서브셋 — `제작· ` 글자만). 미니앱은 폴더에 `.woff2`를 받지 않으므로(허용: css·gif·jpg·js·m4a·mp3·png·svg·ttf·webp·woff) 웹과 미니앱 모두 `.woff` 하나로 같은 파일을 씀. 폴백 `Georgia, "Times New Roman", serif` / `"Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif`. 두 파일 모두 OFL 라이선스 원문을 `assets/fonts/`에 함께 둠.
 - **CSS**: `.credit` — `display:flex; align-items:baseline; gap:.5em`, `font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif; font-style:italic; font-weight:500`, `font-size:clamp(15px,1.42vw,18px)` (1180×820 16.756px · 1024×768 15px · 1280×720 18px), `letter-spacing:.01em`, `color:rgba(92,76,48,.88)`, 밝은 `text-shadow`는 유지.
   - `.cr-ko` Gowun Batang 400 · `.84em`(1180에서 14.075px) · `letter-spacing:.3em` · `rgba(105,86,52,.86)`
   - `.cr-dot` 가운뎃점 · `.86em` · `var(--gold)` `#A9843F` · `opacity:.95`
