@@ -191,51 +191,35 @@ body:not(.opened) .hello{
 .bgm .slash{opacity:1;transition:opacity .3s ease}
 .bgm[aria-pressed="true"] .slash{opacity:0}
 
-/* ---------------- 좌하단 크레딧 — 제작 · Directed by yiruri studio ----------------
-   크림 종이·골드 별빛·수채화 붓글씨 로고에 어울리는 세리프 조합.
-   영문 Cormorant Garamond Italic(가변 300~700) · 한글 Gowun Batang(제작·가운뎃점 글자만 추린 서브셋).
+/* ---------------- 좌하단 크레딧 — 제작 · DIRECTED BY yiruri studio ----------------
+   퓨처큐레이션 웹과 같은 구조: 작고 또렷한 고딕 대문자(제작 · DIRECTED BY) +
+   기울이지 않은 정체 Cormorant Garamond 500(yiruri studio).
+   크림 종이 위에서 잘 읽히도록 따뜻한 앤틱 브라운·골드 톤.
    외부 요청 없이 assets/fonts 로컬 woff — 오프라인 미니앱에서도 같은 글씨. */
 @font-face{
   font-family:"Cormorant Garamond";
-  src:url("assets/fonts/cormorant-garamond-italic-latin.woff") format("woff");
-  font-style:italic;font-weight:300 700;font-display:swap;
-}
-@font-face{
-  font-family:"Gowun Batang";
-  src:url("assets/fonts/gowun-batang-credit-ko.woff") format("woff");
-  font-style:normal;font-weight:400;font-display:swap;
+  src:url("assets/fonts/cormorant-garamond-500-latin.woff") format("woff");
+  font-style:normal;font-weight:500;font-display:swap;
 }
 .credit{
   position:fixed;z-index:5;left:clamp(14px,2vw,28px);bottom:clamp(12px,1.8vh,20px);
-  display:flex;align-items:baseline;gap:.5em;
-  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  font-style:italic;font-weight:500;
-  font-size:clamp(15px,1.42vw,18px);
-  letter-spacing:.01em;line-height:1.15;white-space:nowrap;
-  color:rgba(92,76,48,.88);
-  text-shadow:0 1px 0 rgba(255,253,245,.75);
+  display:flex;align-items:baseline;gap:.72em;
+  font-family:var(--sans);font-weight:600;
+  font-size:clamp(10.5px,.88vw,12px);
+  letter-spacing:.26em;line-height:1.2;white-space:nowrap;
+  text-transform:uppercase;
+  color:rgba(112,84,36,.96);
+  text-shadow:0 1px 0 rgba(255,253,245,.78);
   pointer-events:none;transition:color 1s ease;
 }
-.credit .cr-ko{
-  font-family:"Gowun Batang","Noto Serif KR","AppleMyungjo","Nanum Myeongjo",serif;
-  font-style:normal;font-weight:400;font-size:.84em;
-  letter-spacing:.3em;margin-right:-.3em;
-  color:rgba(105,86,52,.86);
-}
-.credit .cr-dot{
-  font-style:normal;font-size:.86em;line-height:1;
-  color:var(--gold);opacity:.95;
-  transform:translateY(-.06em);
-}
-.credit .cr-by{
-  font-style:italic;font-weight:500;font-size:.86em;
-  letter-spacing:.035em;
-  color:rgba(106,88,56,.84);
-}
-.credit .cr-studio{
-  font-style:italic;font-weight:600;font-size:1.08em;
-  letter-spacing:.012em;
-  color:rgba(84,66,38,.94);
+.credit b{
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  font-style:normal;font-weight:500;
+  font-size:clamp(16px,1.35vw,22px);
+  letter-spacing:.13em;line-height:1;
+  text-transform:none;
+  color:rgba(112,78,28,.96);
+  text-shadow:0 1px 0 rgba(255,253,245,.8),0 0 14px rgba(212,175,55,.22);
 }
 
 /* ---------------- 알림 토스트 (전체 화면을 열 수 없을 때) ---------------- */
@@ -303,46 +287,55 @@ body.sheet-open .sack, body.qr-open .sack{opacity:0;pointer-events:none;transfor
   -webkit-backdrop-filter:blur(14px) saturate(1.03);
   backdrop-filter:blur(14px) saturate(1.03);
 }
+/* v4 깔끔 카드 — 상단 한 줄(자루 빼꼼 아이콘 + 휴대폰으로 함께하기), 가운데 QR, 아래 한 줄 안내 */
 .qr-card{
   position:relative;z-index:2;
-  width:min(360px,100%);
-  background:linear-gradient(172deg,#FFFDF7 0%,#FBF5E6 100%);
-  border:1px solid rgba(169,132,63,.22);border-radius:24px;
+  width:min(380px,100%);
+  background:linear-gradient(172deg,#FFFDF7 0%,#FCF8EE 100%);
+  border:1px solid rgba(169,132,63,.22);border-radius:28px;
   box-shadow:0 40px 90px -44px rgba(96,74,42,.55), inset 0 2px 0 rgba(255,255,255,.8);
-  padding:clamp(24px,5vw,34px) clamp(20px,5vw,32px) clamp(22px,4vw,28px);
+  padding:clamp(22px,2.6vw,30px) clamp(20px,2.4vw,28px) clamp(20px,2.4vw,26px);
   text-align:center;
   transform:translateY(16px) scale(.97);opacity:0;
   transition:transform .4s var(--ease), opacity .3s ease;
 }
 .qr-layer.open .qr-card{transform:none;opacity:1}
-.qr-card .close{position:absolute;right:12px;top:12px;float:none;margin:0}
-.qr-card .eyebrow{margin:0 0 .9em}
+.qr-card .close{position:absolute;right:12px;top:12px;float:none;margin:0;width:40px;height:40px}
+.qr-head{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  margin:8px 0 clamp(13px,2.2vh,17px);
+}
+.qr-head img{
+  display:block;flex:none;width:clamp(38px,3.4vw,44px);height:auto;
+  filter:drop-shadow(0 3px 4px rgba(120,96,56,.2));
+}
 .qr-card h2{
   margin:0;font-family:var(--serif);font-weight:400;
-  font-size:clamp(19px,2.2vw,22px);letter-spacing:.02em;color:#4A4032;line-height:1.4;
+  font-size:clamp(18px,1.75vw,22px);letter-spacing:.04em;color:#4A4032;line-height:1.35;white-space:nowrap;
 }
 .qr-frame{
-  width:min(62vw,236px,46vh);aspect-ratio:1;margin:clamp(14px,2.5vh,20px) auto 14px;
-  padding:12px;background:#FFFDF7;border-radius:18px;
+  width:min(62vw,236px,42vh);aspect-ratio:1;margin:0 auto clamp(13px,2.2vh,17px);
+  padding:13px;background:#FFFDF7;border-radius:20px;
   border:1px solid rgba(169,132,63,.26);
-  box-shadow:0 16px 30px -20px rgba(96,74,42,.55), inset 0 0 0 4px rgba(250,242,225,.55);
+  box-shadow:0 16px 30px -20px rgba(96,74,42,.5), inset 0 0 0 4px rgba(250,242,225,.5);
 }
 .qr-frame img{display:block;width:100%;height:100%}
-.qr-url{
-  display:inline-block;margin:0;padding:6px 13px 5px;border-radius:99px;
-  background:rgba(169,132,63,.1);
-  font-family:var(--sans);font-size:clamp(11.5px,1.3vw,13px);letter-spacing:.035em;color:#5B4A33;
-  user-select:all;-webkit-user-select:all;
+.qr-note{
+  margin:0;font-family:var(--sans);font-size:clamp(11.5px,1.15vw,13.5px);
+  letter-spacing:.02em;color:#6B5A42;line-height:1.7;word-break:keep-all;
 }
-.qr-note{margin:11px 0 0;font-size:11.5px;letter-spacing:.02em;color:var(--ink-faint);line-height:1.75;word-break:keep-all}
+@media (max-width:560px){
+  .qr-card{width:min(340px,100%);padding:22px 18px 20px}
+  .qr-card .close{width:36px;height:36px;right:10px;top:10px}
+  .qr-head{padding-right:28px;gap:8px;margin:6px 0 14px}
+  .qr-card h2{font-size:18px}
+}
 @media (max-height:520px){
   .qr-card{padding:16px 22px;border-radius:20px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;text-align:left;align-items:center;width:min(460px,100%)}
   .qr-card .close{right:8px;top:8px;width:38px;height:38px}
-  .qr-card .eyebrow{grid-column:1 / -1;margin:0 0 .5em}
-  .qr-card h2{grid-column:1 / -1;margin:0 0 8px}
-  .qr-frame{grid-column:1;grid-row:3 / span 3;width:min(38vh,180px);margin:0}
-  .qr-url{grid-column:2;justify-self:start;align-self:end;margin-bottom:4px;white-space:nowrap}
-  .qr-note{grid-column:2;margin:4px 0 0;align-self:start}
+  .qr-head{grid-column:1 / -1;justify-content:flex-start;padding-right:36px;margin:0 0 8px}
+  .qr-frame{grid-column:1;grid-row:2;width:min(38vh,180px);margin:0}
+  .qr-note{grid-column:2;text-align:left;align-self:center}
 }
 
 /* ---------------- 무대 ---------------- */
@@ -934,6 +927,62 @@ html.is-fs body.opened .plant{
   html.is-fs body:not(.opened) .plant{top:calc(52% + 34px)}
 }
 
+/* ---------------- 13인치 태블릿(가로 1366×1024 등) — 넓은 화면에서 왜소해 보이지 않게 ----------------
+   폭 1200px 이상이면서 높이 860px 이상인 화면에서만 켠다(짧은 노트북 화면은 기존 비율 유지). */
+@media (min-width:1200px) and (min-height:860px){
+  /* 홈 */
+  :root{--plant-h:65vh}
+  .head{top:clamp(22px,4.2vh,46px)}
+  .brand{width:clamp(392px,34vw,470px)}
+  .hello .l1{font-size:clamp(13px,1.22vw,16px)}
+  .hello .l2{font-size:clamp(10.5px,1vw,12.5px)}
+  .hint{font-size:clamp(16px,1.55vw,19.5px)}
+  .sack{width:clamp(68px,6.2vw,86px)}
+  .sack .tag{font-size:10px;padding:4px 7px 3px}
+  .full{height:46px;padding:0 16px 0 13px;font-size:12.5px;gap:7px}
+  .full svg{width:18px;height:18px}
+  .bgm{width:46px;height:46px}
+  .bgm svg{width:19px;height:19px}
+  /* 열림 */
+  body.opened{
+    --bw:clamp(196px,17.5vw,240px);
+    --bt:clamp(16px,2.4vh,26px);
+    --pod-w:clamp(156px,13.4vw,180px);
+  }
+  body.opened .brand{width:var(--bw)}
+  .node{width:clamp(80px,9.4%,110px)}
+  .node .lbl{font-size:clamp(12.5px,1.08vw,14.5px)}
+  /* 이야기 창 */
+  .card{width:min(880px,100%)}
+  .eyebrow{font-size:12px}
+  .card h2{font-size:clamp(32px,2.9vw,38px)}
+  .meta{font-size:13px}
+  .lead{font-size:clamp(15.5px,1.32vw,17.5px)}
+  .card p{font-size:clamp(15px,1.28vw,16.5px)}
+  .card h3{font-size:18px}
+  .steps b{font-size:15px}
+  .steps span{font-size:13.5px}
+  .split h4{font-size:12px}
+  .split li{font-size:14px}
+  .spec li{font-size:14.5px}
+  .goods li{font-size:14.5px}
+  .lyrics{font-size:14.5px}
+  .btn{font-size:14px}
+  .flip{width:min(100%,440px);height:clamp(380px,58vh,600px)}
+  /* QR 창 */
+  .qr-card{width:min(460px,100%);padding:30px 34px 28px;border-radius:32px}
+  .qr-card .close{width:46px;height:46px;right:16px;top:16px}
+  .qr-card .close svg{width:17px;height:17px}
+  .qr-head{gap:12px;margin:10px 0 18px}
+  .qr-head img{width:46px}
+  .qr-card h2{font-size:26px}
+  .qr-frame{width:min(320px,40vh);padding:16px;border-radius:22px;margin-bottom:18px}
+  .qr-note{font-size:15px}
+  /* 크레딧 */
+  .credit{font-size:12.5px}
+  .credit b{font-size:22px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
   .dust{display:none}
@@ -1103,10 +1152,10 @@ html.is-fs body.opened .plant{
 </main>
 
 <p class="hint" id="hint"><span class="dot" aria-hidden="true"></span>콩깍지를 눌러 이야기를 열어 보세요<span class="dot" aria-hidden="true"></span></p>
-<div class="credit"><span class="cr-ko">제작</span> <span class="cr-dot" aria-hidden="true">·</span> <span class="cr-by">Directed by</span> <span class="cr-studio">yiruri studio</span></div>
+<div class="credit">제작 · Directed by <b>yiruri studio</b></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<button class="sack" id="sackBtn" type="button" aria-haspopup="dialog" aria-controls="qrLayer" aria-label="핸드폰으로 찍어서 보기 — QR 코드 열기">
+<button class="sack" id="sackBtn" type="button" aria-haspopup="dialog" aria-controls="qrLayer" aria-label="휴대폰으로 함께하기 — QR 코드 열기">
   <picture>
     <source srcset="assets/sack-peek.webp" type="image/webp">
     <img src="assets/sack-peek.png" alt="" width="591" height="540">
@@ -1122,12 +1171,16 @@ html.is-fs body.opened .plant{
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       <span>닫기</span>
     </button>
-    <p class="eyebrow">휴대폰으로 보기</p>
-    <h2 id="qr-title">핸드폰으로 찍어서 보기</h2>
+    <div class="qr-head">
+      <picture>
+        <source srcset="assets/sack-peek.webp" type="image/webp">
+        <img src="assets/sack-peek.png" alt="" width="591" height="540">
+      </picture>
+      <h2 id="qr-title">휴대폰으로 함께하기</h2>
+    </div>
     <div class="qr-frame">
       <img src="assets/qr-site.svg" alt="완두콩의 여행 전시 웹 주소로 연결되는 QR 코드" width="1000" height="1000">
     </div>
-    <p class="qr-url">hyerinjeong2010-bit.github.io</p>
     <p class="qr-note">카메라를 열어 QR 코드를 비추면 전시 웹이 열립니다.</p>
   </section>
 </div>
@@ -1787,7 +1840,7 @@ html.is-fs body.opened .plant{
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ qrLayer.classList.add('open'); }); });
     var c = qrLayer.querySelector('.close');
     if (c) c.focus({ preventScroll: true });
-    live.textContent = '핸드폰으로 찍어서 보는 QR 코드를 열었습니다.';
+    live.textContent = '휴대폰으로 함께하는 QR 코드를 열었습니다.';
   }
 
   function closeQr(){

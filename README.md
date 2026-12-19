@@ -5,7 +5,7 @@
 북두칠성처럼 펼쳐집니다. 완두콩 하나를 누르면 그 이야기가 크림·골드 톤의 창으로 열립니다.
 
 - 외부 라이브러리·외부 웹폰트 요청을 쓰지 않습니다. `index.html` + `assets/` 만 있으면 어디서든 그대로 동작합니다.
-  크레딧(`제작 · Directed by yiruri studio`) 글씨체만 `assets/fonts/` 로컬 woff(OFL)로 들어 있습니다 — 오프라인 미니앱에서도 같은 글씨.
+  크레딧(`제작 · DIRECTED BY yiruri studio`) 글씨체만 `assets/fonts/` 로컬 woff(OFL)로 들어 있습니다 — 오프라인 미니앱에서도 같은 글씨.
 - 표지 그림 한 장에서 투명 PNG/WebP 조각을 뽑아 쓰기 때문에, 그림체와 색이 책과 정확히 같습니다.
 
 ## 화면 흐름
@@ -28,8 +28,9 @@
 3. **이야기 창(오버레이)** — 같은 크림·골드 톤. 인사는 창이 열려도 사라지지 않고, 창은 머리글 아래에서 열립니다.
    왼쪽 위 로고는 창 위에서도 눌러집니다(어디서든 홈으로).
 4. **자루 속 완두콩(QR)** — 오른쪽 아래의 `QR` 딱지가 달린 자루 단추(한 알이 빼꼼 움직임)를 누르면
-   `핸드폰으로 찍어서 보기` QR 창이 열립니다. QR은 `https://hyerinjeong2010-bit.github.io/` 를 담고 있으며,
-   주소(`hyerinjeong2010-bit.github.io`)와 닫기(×·바깥 누름·ESC)를 함께 둡니다. 이야기 창이 열린 동안에는 자루 단추가 조용히 숨습니다.
+   v4 깔끔 카드 `휴대폰으로 함께하기` QR 창이 열립니다. 깨끗한 크림 카드 위 상단 한 줄에 작은 자루 빼꼼 아이콘(`sack-peek`)과 `휴대폰으로 함께하기` 제목,
+   가운데에는 아무것도 가리지 않은 `assets/qr-site.svg`(주소 텍스트·중복 제목 없음), 아래 한 줄 `카메라를 열어 QR 코드를 비추면 전시 웹이 열립니다.`,
+   우상단 닫기(×·바깥 누름·ESC). QR은 `https://hyerinjeong2010-bit.github.io/` 를 담고 있습니다. 이야기 창이 열린 동안에는 자루 단추가 조용히 숨습니다.
 5. **전체 화면 단추** — 오른쪽 위 음악 단추 옆의 `전체 화면` / `화면 복원` 단추로 전시 화면을 전체 화면으로 켜고 끕니다.
    표준 `requestFullscreen()` 과 WebKit 접두사(`webkitRequestFullscreen`·`webkitExitFullscreen`·`webkitfullscreenchange`)를 함께 다뤄
    아이패드 Safari에서도 동작합니다. iPad·PC(넓은 화면)에서는 아이콘+글자 알약 단추, 핸드폰 폭(560px 이하)에서는 로고·인사와 겹치지 않도록
@@ -66,9 +67,8 @@ woobikong_web/
 │   ├── sack-peek.png/.webp    자루에서 빼꼼 내민 완두콩 (QR 단추, 모형 사진에서 오려낸 투명 그림)
 │   ├── qr-site.svg            전시 웹 주소 QR (qrcode로 미리 만든 SVG — 외부 의존 없음)
 │   ├── fonts/                 크레딧 전용 로컬 글씨체 (OFL)
-│   │   ├── cormorant-garamond-italic-latin.woff   Cormorant Garamond Italic, 가변 300~700 (49KB)
-│   │   ├── gowun-batang-credit-ko.woff            Gowun Batang 400, `제작`·가운뎃점 글자만 추린 서브셋 (1.8KB)
-│   │   └── OFL-CormorantGaramond.txt / OFL-GowunBatang.txt   라이선스 원문
+│   │   ├── cormorant-garamond-500-latin.woff   Cormorant Garamond 500 정체(normal), 라틴 서브셋 (30KB)
+│   │   └── OFL-CormorantGaramond.txt            라이선스 원문
 │   └── truck.png/.webp        (이전 트럭 시안용 — 지금 화면에서는 쓰지 않음)
 └── README.md
 ```
@@ -265,7 +265,7 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
   완두콩 흔들림 한 주기 48등분 피크 여유 30.75px(1180) · 34.9px(1024) · 107.68px(390) 위반 0, 알끼리 겹침 0, 이름표 화면 밖 0, 가로 스크롤 0.
 - 대표 스크린샷: `downloads/woobikong_v7_home_ipad.png`, `woobikong_v7_open_ipad.png`, `woobikong_v7_author_ipad.png`, `woobikong_v7_fs_ipad.png`
 
-## 2026-12-19 추가 확인 ⑦ — 크레딧 문구·서체 변경 (`제작 · Directed by yiruri studio`)
+## 2026-12-19 추가 확인 ⑦ — 크레딧 문구·서체 변경 (`제작 · Directed by yiruri studio`)  ※ 같은 날 ⑧에서 서체·구성을 퓨처큐레이션 방식(고딕 대문자 + 정체 Cormorant Garamond 500)으로 교체
 
 - **문구**: `<div class="credit">` 내용을 `yiruri studio` → `제작 · Directed by yiruri studio`로 변경. 스팬 구성은 `.cr-ko`(제작) · `.cr-dot`(·) · `.cr-by`(Directed by) · `.cr-studio`(yiruri studio), `textContent` = `제작 · Directed by yiruri studio`.
 - **서체(로컬 woff, 외부 요청 0)**: 영문은 `Cormorant Garamond` Italic 가변(300~700) `assets/fonts/cormorant-garamond-italic-latin.woff`(49KB), 한글 `제작`은 `Gowun Batang` 400 `assets/fonts/gowun-batang-credit-ko.woff`(1.8KB 서브셋 — `제작· ` 글자만). 미니앱은 폴더에 `.woff2`를 받지 않으므로(허용: css·gif·jpg·js·m4a·mp3·png·svg·ttf·webp·woff) 웹과 미니앱 모두 `.woff` 하나로 같은 파일을 씀. 폴백 `Georgia, "Times New Roman", serif` / `"Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif`. 두 파일 모두 OFL 라이선스 원문을 `assets/fonts/`에 함께 둠.
@@ -278,6 +278,34 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 - **검증(Chromium 헤드리스)**: 1180×820 · 1024×768 · 1280×720 · 390×844 × 홈/열림 × 일반/전체 화면(`html.is-fs`) 모두 `document.fonts` 로드 확인(`Cormorant Garamond italic 300 700` · `Gowun Batang normal 400` loaded, `document.fonts.check` 둘 다 true).
   크레딧과 하단 안내 문구·자루 QR·전체 화면 단추·로고·머리글·콩깍지 겹침 0, 화면 밖 0, 가로 스크롤 0, 콘솔 오류 0 · 요청 실패 0. 390×844(≤560px)는 기존대로 크레딧 숨김. X 버튼 시뮬레이션 박스와 겹침 0. `prefers-reduced-motion` 에서도 정상 표시.
 - 대표 스크린샷: `downloads/woobikong_v8_credit_ipad.png`(1180×820 홈, 2x), `downloads/woobikong_v8_credit_crop.png`(크레딧 3x 확대 크롭), `downloads/woobikong_v8_open_ipad.png`, `downloads/woobikong_v8_fs_ipad.png`, `downloads/woobikong_v8_home_phone.png`
+
+## 2026-12-19 추가 확인 ⑧ — QR 창 v4 깔끔 카드 · 퓨처큐레이션 방식 크레딧 · 13인치 화면 스케일 (Chromium 헤드리스)
+
+⑦의 크레딧 문구·서체와 QR 창을 경옥님이 확정한 모습으로 바꾸고, 13인치 태블릿(1366×1024)에서 왜소해 보이지 않도록 다듬었습니다.
+
+- **QR 창 v4 (`#qrLayer`)** — `downloads/woobikong_qr_preview_v4_clean.png`와 같은 구도.
+  - 크림·화이트 둥근 카드(1366 460×494 · 1180 380×419 · 390 340×371 · 844×390 가로 2단 460×225), 우상단 닫기(`×`) 원 버튼.
+  - 상단 한 줄(가운데 정렬): `assets/sack-peek.webp|png` 작은 아이콘(1366 46px · 1024/1180 40px · 390 38px) + `휴대폰으로 함께하기` 제목(1366 26px · 1180 20.65px · 1024/390 18px).
+  - 가운데: 아무것도 가리지 않은 `assets/qr-site.svg` (1366 320px · 1024/1180/390 236px · 844×390 148px), 주소 텍스트·중복 eyebrow 제거.
+  - 아래 한 줄: `카메라를 열어 QR 코드를 비추면 전시 웹이 열립니다.` (1366 15px · 1180 13.5px · 1024 11.8px · 390 11.5px).
+  - 창 안 글자: `휴대폰으로 함께하기 / 카메라를 열어 QR 코드를 비추면 전시 웹이 열립니다.` — 아이콘·제목과 닫기 버튼 사이 최소 11px(겹침 0). 자루 단추 이름도 `휴대폰으로 함께하기 — QR 코드 열기`.
+  - **QR 해독**: 1366×1024 · 1180×820 · 1024×768 · 390×844 · 1440×900 · 844×390 × 일반/전체 화면(`html.is-fs`) 12개 렌더 스크린샷 모두 OpenCV `QRCodeDetector` 로 `https://hyerinjeong2010-bit.github.io/` 정확히 해독.
+- **크레딧 — 퓨처큐레이션 웹과 같은 구조**: `<div class="credit">제작 · Directed by <b>yiruri studio</b></div>`
+  - `제작 · DIRECTED BY` — `var(--sans)` 600, `text-transform:uppercase`, `letter-spacing:.26em`, `font-size:clamp(10.5px,.88vw,12px)`(1180/1024 10.5px · 1366 12.5px), 따뜨한 앤틱 브라운 `rgba(112,84,36,.96)` (크림 바탕 대미 약 5.3~5.8:1).
+  - `yiruri studio` — 기울이지 않은 정체(`font-style:normal`) `Cormorant Garamond` 500, `letter-spacing:.13em`, `font-size:clamp(16px,1.35vw,22px)`(1180/1024 16px · 1366 22px), `rgba(112,78,28,.96)` (대미 약 5.7~6.1:1).
+  - 서체 파일은 `assets/fonts/cormorant-garamond-500-latin.woff`(Cormorant Garamond 500 normal, 라틴 서브셋, 30KB, OFL) 하나만 남겼고 이전 Italic·Gowun Batang woff와 OFL은 정리했습니다. 외부 요청 0, 오프라인 미니앱에서도 같은 글씨.
+- **13인치 화면 스케일 `@media (min-width:1200px) and (min-height:860px)`** — 1366×1024에서 넓은 화면에 비해 작아 보이던 요소를 키웠습니다(1180×820·1024×768·1280×720·390×844은 그대로).
+  - 홈: 로고 392→464×232px, 콩깍지 `--plant-h` 62→65vh(534px), 안내 문구 16.5→19.5px, 인사 13.5/11→16/12.5px, 자루 QR 68→85px, 전체 화면·음악 단추 40→46px.
+  - 열림: 로고 196→239px, 콩깍지 156→180px, 완두콩 80→91px(흘들림 포함 101px), 이름표 12→14.5px.
+  - 이야기 창: 카드 780→880px, 제목 32→38px, 리드 15.5→17.5px, 본문 15→16.5px, 플립북 384→440px.
+  - QR 카드 360→460px·QR 236→320px, 크레딧 12.5/22px.
+- **검증**: 1366×1024 · 1180×820 · 1024×768 · 390×844 · 1440×900 · 844×390 × 일반/전체 화면 × 홈/열림/QR/작가 이야기.
+  - 완두콩·이름표 끼리 겹침 0, 이름표 화면 밖 0, 가로 스크롤 0, 콘솔 오류 0 · 요청 실패 0 (로컬 404 0).
+  - 머리글 안전선(흔들림 48등분 피크): 위반 0프레임 — 최소 여유 1366 38.9/35.2px(일반/전체 화면), 1180 43.0/40.8, 1024 47.2/44.9, 390 102.8/117.7, 1440 27.1/23.3, 844×390 29.2/26.3.
+  - 전체 화면 X 시뮬레이션 박스(12~106 × 34~120px)와 로고·머리글·단추·콩깍지 겹침 0(1366·1180·1024·390·1440·844×390 모두).
+  - 크레딧·자루·안내·단추·로고·머리글·콩깍지·이름표 겹침 0, `document.fonts`: `Cormorant Garamond normal 500 loaded` · `document.fonts.check('500 22px …')` true, 오프라인(`offline=True`)에서도 로드(요청한 글씨 파일 `cormorant-garamond-500-latin.woff` 하나).
+  - 1180×820·1024×768·1440×900·390×844에서는 ⑦ 이전 비율 그대로(390×844는 크레딧 숨김 유지). 핸드폰 390×844의 `01 작가 이야기` 이름표와 흔들리는 `02 제작 과정` 콩 모서리가 순간적으로 6×12px 스치는 것은 이전 버전과 같은 현상.
+- 대표 스크린샷: `downloads/woobikong_v9_home_ipad13.png`, `downloads/woobikong_v9_open_ipad13.png`, `downloads/woobikong_v9_qr_ipad13.png`, `downloads/woobikong_v9_qr_phone.png`, `downloads/woobikong_v9_credit_crop.png`
 
 ## 다음에 할 일
 
