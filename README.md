@@ -242,7 +242,7 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
   열림 상태 1180×820: 로고 `(128, 46)`–`(305, 134)`, 머리글 아래 `134.3px`, 콩깍지 `x 128–264 · y 148–317`, 별자리 시작 `y 184.3`(일반 화면은 `y 156.4`) — 콩깍지·머리글·인사·단추 겹침 0,
   완두콩 흔들림 한 주기 48등분 피크 최소 여유 30.75px(안전선 `머리글 아래 + 10px`) 위반 0. 1024×768 여유 34.9px · 1280×720 19.65px · 390×844(세로 배치) 107.68px, 모두 위반 0.
   일반 화면(비전체화면)은 수치·레이아웃 모두 그대로. 실제 `requestFullscreen()` 클릭 → `is-fs` 켜짐 → 다시 클릭 → 꺼짐, WebKit 접두사 경로(`webkitRequestFullscreen`→`webkitfullscreenchange`→`webkitExitFullscreen`)도 `is-fs`·`화면 복원` 동기화 확인. 이야기 창(`01 작가 이야기`)은 전체 화면에서도 로고와 겹침 0.
-- **`01 작가 소개` → `01 작가 이야기`**: 별 이름표 `01 작가 이야기`, `aria-label="01 작가 이야기 — 혜린"`, `#tpl-author` eyebrow `01 · 작가 이야기`(제목 `혜린`·본문·그림은 그대로), README 표기 동기화. 남은 `작가 소개` 표기 0.
+- **`01 작가 소개` → `01 작가 이야기`**: 별 이름표 `01 작가 이야기`, `aria-label="01 작가 이야기 — 혜린"`, `#tpl-author` eyebrow `01 · 작가 이야기`(제목 `혜린`·본문·그림은 그대로), README 표기 동기화. 남은 `작가 소개` 표기 0. ※ ⑨에서 작가 이름을 `혜린(정은서)`로 표기
 - **배경 반짝임**: `#dust` 레이어 25개(네 갈래 별빛 9 · 먼지 16), `z-index:1`(무대 `.scene` 2 아래) · `pointer-events:none`, 주기 9.4~16.2초, 크기 5~14px, 최대 불투명도 0.42~0.76의 옅은 샴페인골드.
   시간 표본 10회에서 항상 8~20개가 0.3 이상으로 보였고 화면 대비 차이는 최대 48/765(채널 합) 수준으로 아주 옅음. `prefers-reduced-motion` 에서는 `#dust` 생성 0 · `display:none`, 알 7개 바로 표시. 콘솔 오류 0 · 가로 스크롤 0.
 - 대표 스크린샷: `downloads/woobikong_v6_fs_ipad.png`(전체 화면 1180×820 + X 박스 시뮬레이션), `downloads/woobikong_v6_open_ipad.png`, `downloads/woobikong_v6_home_phone.png`, `downloads/woobikong_v6_home_ipad.png`, `downloads/woobikong_v6_home_fs_ipad.png`, `downloads/woobikong_v6_author_fs_ipad.png`
@@ -306,6 +306,14 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
   - 크레딧·자루·안내·단추·로고·머리글·콩깍지·이름표 겹침 0, `document.fonts`: `Cormorant Garamond normal 500 loaded` · `document.fonts.check('500 22px …')` true, 오프라인(`offline=True`)에서도 로드(요청한 글씨 파일 `cormorant-garamond-500-latin.woff` 하나).
   - 1180×820·1024×768·1440×900·390×844에서는 ⑦ 이전 비율 그대로(390×844는 크레딧 숨김 유지). 핸드폰 390×844의 `01 작가 이야기` 이름표와 흔들리는 `02 제작 과정` 콩 모서리가 순간적으로 6×12px 스치는 것은 이전 버전과 같은 현상.
 - 대표 스크린샷: `downloads/woobikong_v9_home_ipad13.png`, `downloads/woobikong_v9_open_ipad13.png`, `downloads/woobikong_v9_qr_ipad13.png`, `downloads/woobikong_v9_qr_phone.png`, `downloads/woobikong_v9_credit_crop.png`
+
+## 2026-12-19 추가 확인 ⑨ — 작가 이야기 이름 표기 `혜린(정은서)`
+
+- **`#tpl-author` 제목**: `<h2 id="card-title">혜린</h2>` → `혜린(정은서)` (eyebrow `01 · 작가 이야기` 그대로).
+- **`01 작가 이야기` 별 버튼 읽기 이름**: `aria-label="01 작가 이야기 — 혜린"` → `"01 작가 이야기 — 혜린(정은서)"`.
+- **캐릭터 그림 설명**: `alt="의자에 앉아 마이크를 든 혜린 캐릭터 그림"` → `"의자에 앉아 마이크를 든 혜린(정은서) 캐릭터 그림"`.
+- 그 밖의 `혜린` 표기(`<title>`·`og:title`, 머리글 인사, 판권지·제작 과정, 음악 크레딧, 소책자 메타)는 그대로 두었습니다.
+- 대표 스크린샷: `downloads/woobikong_v10_author_title.png`
 
 ## 다음에 할 일
 
