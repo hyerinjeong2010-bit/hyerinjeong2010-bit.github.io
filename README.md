@@ -4,7 +4,8 @@
 책 표지의 콩깍지를 누르면 콩깍지가 벌어지고, 속이 비어 있는 자리에서 완두콩 일곱 알이
 북두칠성처럼 펼쳐집니다. 완두콩 하나를 누르면 그 이야기가 크림·골드 톤의 창으로 열립니다.
 
-- 외부 라이브러리·웹폰트를 쓰지 않습니다. `index.html` + `assets/` 만 있으면 어디서든 그대로 동작합니다.
+- 외부 라이브러리·외부 웹폰트 요청을 쓰지 않습니다. `index.html` + `assets/` 만 있으면 어디서든 그대로 동작합니다.
+  크레딧(`제작 · Directed by yiruri studio`) 글씨체만 `assets/fonts/` 로컬 woff2(OFL)로 들어 있습니다 — 오프라인 미니앱에서도 같은 글씨.
 - 표지 그림 한 장에서 투명 PNG/WebP 조각을 뽑아 쓰기 때문에, 그림체와 색이 책과 정확히 같습니다.
 
 ## 화면 흐름
@@ -64,6 +65,10 @@ woobikong_web/
 │   ├── hyerin-pea.jpg         (이전 작가 이야기 액자 자리 — 지금 화면에서는 쓰지 않음)
 │   ├── sack-peek.png/.webp    자루에서 빼꼼 내민 완두콩 (QR 단추, 모형 사진에서 오려낸 투명 그림)
 │   ├── qr-site.svg            전시 웹 주소 QR (qrcode로 미리 만든 SVG — 외부 의존 없음)
+│   ├── fonts/                 크레딧 전용 로컬 글씨체 (OFL)
+│   │   ├── cormorant-garamond-italic-latin.woff2   Cormorant Garamond Italic, 가변 300~700 (39KB)
+│   │   ├── gowun-batang-credit-ko.woff2            Gowun Batang 400, `제작`·가운뎃점 글자만 추린 서브셋 (1.3KB)
+│   │   └── OFL-CormorantGaramond.txt / OFL-GowunBatang.txt   라이선스 원문
 │   └── truck.png/.webp        (이전 트럭 시안용 — 지금 화면에서는 쓰지 않음)
 └── README.md
 ```
@@ -259,6 +264,20 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 - **회귀 확인**: 1180×820 · 1024×768 · 390×844 × 일반/전체 화면(`html.is-fs`)에서 X 버튼 시뮬레이션 박스와 로고·머리글·인사·단추·콩깍지 겹침 0,
   완두콩 흔들림 한 주기 48등분 피크 여유 30.75px(1180) · 34.9px(1024) · 107.68px(390) 위반 0, 알끼리 겹침 0, 이름표 화면 밖 0, 가로 스크롤 0.
 - 대표 스크린샷: `downloads/woobikong_v7_home_ipad.png`, `woobikong_v7_open_ipad.png`, `woobikong_v7_author_ipad.png`, `woobikong_v7_fs_ipad.png`
+
+## 2026-12-19 추가 확인 ⑦ — 크레딧 문구·서체 변경 (`제작 · Directed by yiruri studio`)
+
+- **문구**: `<div class="credit">` 내용을 `yiruri studio` → `제작 · Directed by yiruri studio`로 변경. 스팬 구성은 `.cr-ko`(제작) · `.cr-dot`(·) · `.cr-by`(Directed by) · `.cr-studio`(yiruri studio), `textContent` = `제작 · Directed by yiruri studio`.
+- **서체(로컬 woff2, 외부 요청 0)**: 영문은 `Cormorant Garamond` Italic 가변(300~700) `assets/fonts/cormorant-garamond-italic-latin.woff2`(39KB), 한글 `제작`은 `Gowun Batang` 400 `assets/fonts/gowun-batang-credit-ko.woff2`(1.3KB 서브셋 — `제작· ` 글자만). 폴백 `Georgia, "Times New Roman", serif` / `"Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", serif`. 두 파일 모두 OFL 라이선스 원문을 `assets/fonts/`에 함께 둠.
+- **CSS**: `.credit` — `display:flex; align-items:baseline; gap:.5em`, `font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif; font-style:italic; font-weight:500`, `font-size:clamp(15px,1.42vw,18px)` (1180×820 16.756px · 1024×768 15px · 1280×720 18px), `letter-spacing:.01em`, `color:rgba(92,76,48,.88)`, 밝은 `text-shadow`는 유지.
+  - `.cr-ko` Gowun Batang 400 · `.84em`(1180에서 14.075px) · `letter-spacing:.3em` · `rgba(105,86,52,.86)`
+  - `.cr-dot` 가운뎃점 · `.86em` · `var(--gold)` `#A9843F` · `opacity:.95`
+  - `.cr-by` Cormorant Garamond Italic 500 · `.86em`(14.41px) · `letter-spacing:.035em` · `rgba(106,88,56,.84)`
+  - `.cr-studio` Cormorant Garamond Italic 600 · `1.08em`(18.10px) · `letter-spacing:.012em` · `rgba(84,66,38,.94)`
+  - 좌하단 자리(`left:clamp(14px,2vw,28px); bottom:clamp(12px,1.8vh,20px)`), 560px 이하 숨김 규칙(`.credit{display:none}`)은 기존 그대로.
+- **검증(Chromium 헤드리스)**: 1180×820 · 1024×768 · 1280×720 · 390×844 × 홈/열림 × 일반/전체 화면(`html.is-fs`) 모두 `document.fonts` 로드 확인(`Cormorant Garamond italic 300 700` · `Gowun Batang normal 400` loaded, `document.fonts.check` 둘 다 true).
+  크레딧과 하단 안내 문구·자루 QR·전체 화면 단추·로고·머리글·콩깍지 겹침 0, 화면 밖 0, 가로 스크롤 0, 콘솔 오류 0 · 요청 실패 0. 390×844(≤560px)는 기존대로 크레딧 숨김. X 버튼 시뮬레이션 박스와 겹침 0. `prefers-reduced-motion` 에서도 정상 표시.
+- 대표 스크린샷: `downloads/woobikong_v8_credit_ipad.png`(1180×820 홈, 2x), `downloads/woobikong_v8_credit_crop.png`(크레딧 3x 확대 크롭), `downloads/woobikong_v8_open_ipad.png`, `downloads/woobikong_v8_fs_ipad.png`, `downloads/woobikong_v8_home_phone.png`
 
 ## 다음에 할 일
 

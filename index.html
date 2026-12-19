@@ -191,13 +191,51 @@ body:not(.opened) .hello{
 .bgm .slash{opacity:1;transition:opacity .3s ease}
 .bgm[aria-pressed="true"] .slash{opacity:0}
 
+/* ---------------- 좌하단 크레딧 — 제작 · Directed by yiruri studio ----------------
+   크림 종이·골드 별빛·수채화 붓글씨 로고에 어울리는 세리프 조합.
+   영문 Cormorant Garamond Italic(가변 300~700) · 한글 Gowun Batang(제작·가운뎃점 글자만 추린 서브셋).
+   외부 요청 없이 assets/fonts 로컬 woff2 — 오프라인 미니앱에서도 같은 글씨. */
+@font-face{
+  font-family:"Cormorant Garamond";
+  src:url("assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+  font-style:italic;font-weight:300 700;font-display:swap;
+}
+@font-face{
+  font-family:"Gowun Batang";
+  src:url("assets/fonts/gowun-batang-credit-ko.woff2") format("woff2");
+  font-style:normal;font-weight:400;font-display:swap;
+}
 .credit{
   position:fixed;z-index:5;left:clamp(14px,2vw,28px);bottom:clamp(12px,1.8vh,20px);
-  font-family:var(--sans);font-size:clamp(13px,1.3vw,15.5px);font-weight:600;
-  letter-spacing:.16em;line-height:1.2;white-space:nowrap;
-  color:rgba(99,85,58,.88);
+  display:flex;align-items:baseline;gap:.5em;
+  font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  font-style:italic;font-weight:500;
+  font-size:clamp(15px,1.42vw,18px);
+  letter-spacing:.01em;line-height:1.15;white-space:nowrap;
+  color:rgba(92,76,48,.88);
   text-shadow:0 1px 0 rgba(255,253,245,.75);
   pointer-events:none;transition:color 1s ease;
+}
+.credit .cr-ko{
+  font-family:"Gowun Batang","Noto Serif KR","AppleMyungjo","Nanum Myeongjo",serif;
+  font-style:normal;font-weight:400;font-size:.84em;
+  letter-spacing:.3em;margin-right:-.3em;
+  color:rgba(105,86,52,.86);
+}
+.credit .cr-dot{
+  font-style:normal;font-size:.86em;line-height:1;
+  color:var(--gold);opacity:.95;
+  transform:translateY(-.06em);
+}
+.credit .cr-by{
+  font-style:italic;font-weight:500;font-size:.86em;
+  letter-spacing:.035em;
+  color:rgba(106,88,56,.84);
+}
+.credit .cr-studio{
+  font-style:italic;font-weight:600;font-size:1.08em;
+  letter-spacing:.012em;
+  color:rgba(84,66,38,.94);
 }
 
 /* ---------------- 알림 토스트 (전체 화면을 열 수 없을 때) ---------------- */
@@ -1065,7 +1103,7 @@ html.is-fs body.opened .plant{
 </main>
 
 <p class="hint" id="hint"><span class="dot" aria-hidden="true"></span>콩깍지를 눌러 이야기를 열어 보세요<span class="dot" aria-hidden="true"></span></p>
-<div class="credit">yiruri studio</div>
+<div class="credit"><span class="cr-ko">제작</span> <span class="cr-dot" aria-hidden="true">·</span> <span class="cr-by">Directed by</span> <span class="cr-studio">yiruri studio</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <button class="sack" id="sackBtn" type="button" aria-haspopup="dialog" aria-controls="qrLayer" aria-label="핸드폰으로 찍어서 보기 — QR 코드 열기">
