@@ -356,6 +356,19 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 - **검증(Chromium 헤드리스)**: 1366×1024 · 390×844 — 1쪽→2쪽, 10쪽, 19쪽(다음 버튼 비활성), Home/End, 키보드 ←/→, 스와이프(좌·우·세로·짧은 스와이프), 모달 열기·이동·확대/맞춤·ESC 2단계 닫기, 가로 넘침 0, 콘솔 오류 0, 실패 요청 0. 다른 섹션(01~03, 05~07, QR 창, 크레딧) 회귀 0.
 - 대표 스크린샷: `downloads/woobikong_v13_booklet_ipad13.png`, `downloads/woobikong_v13_booklet_phone.png`
 
+## 2026-12-20 추가 확인 ⑬ — 소책자 `크게 보기` 모달 풀스크린 수정 (아이패드 사파리 하단 잘림)
+
+- **제보**: 아이패드 사파리에서 `04 소책자 편집본` → `크게 보기`를 누르면 모달 아래가 잘리고 닫기 `×`·하단 바가 보이지 않음.
+- **원인**: `#bvModal`이 `<template id="tpl-booklet">` 안에 있어 `.card` 내부에 마운트됐고, 아이패드 사파리의 `.card`(`transform`·`overflow`·`backdrop-filter`)가 CSS containing block이 되어 `position: fixed; inset: 0`이 카드 안에 갇혔습니다.
+- **수정**:
+  - `#bvModal` 마크업을 템플릿 밖 **`<body>` 직속 자식**(`#qrLayer` 바로 아래)으로 이동. `role="dialog"` `aria-modal="true"` 추가.
+  - `.bv-modal` — `z-index: 96`(머리글 `.head`·`.topctl` 80 위), `position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-height: 100dvh; overflow: hidden`, 패딩 `max(12px, env(safe-area-inset-top)) clamp(12px, 2.5vw, 28px) max(14px, env(safe-area-inset-bottom))`(머리글 높이 `--head-bottom` 의존 제거, `@media (max-width:560px)`의 `padding-top:100px` 삭제).
+  - 모달이 열린 동안 `body.bv-modal-open` — 뒤쪽 스크롤 잠금 + `.head`·`.topctl`·`.sack`·`.hint`·`.credit` 숨김, 닫히면 제거.
+  - JS — 모달 요소를 `document`에서 바인딩, `bv.prevs`/`bv.nexts`는 카드 안 버튼과 모달 안 버튼을 합쳐 관리, 모달 클릭 리스너·스와이프 바인딩은 body 직속 모달에 1회 등록. 창 닫기/다른 시트 전환 시 `bvClearModal()`로 `hidden=true`·`open`/`zoomed` 제거·`zoomed=false`·`body.bv-modal-open`/`locked` 제거·인라인 뷰어 visibility 복원. 모달 열린 동안 Tab은 모달 안에서만 순환.
+  - 다른 섹션(01~03, 05~07, 별자리, QR 창 v4, 크레딧, `혜린(정은서)`)은 변경 없음.
+- **검증(Chromium 헤드리스, 로컬 → 라이브 `?v=14#booklet`)**: `1366×840`(아이패드 사파리 주소창·탭바 높이) · `1366×1024` · `390×844` — `#bvModal.parentElement.tagName === 'BODY'`, 모달 rect `(0, 0, vw, vh)` 정확히 일치, 닫기 `×`·이전/다음·하단 바(`확대`·`1 / 19`)·제목 전부 화면 안쪽(`top>=0`, `bottom<=vh`)이고 `elementFromPoint`로 클릭 가능 확인. 닫기 버튼·ESC·이전/다음·←/→/Home/End·확대/맞춤(버튼·이미지 클릭)·탭 트랩·스와이프(좌/우/세로/확대 중 무시) 정상, 모달 열린 채 다른 시트로 전환 시 초기화 정상, 7개 창·QR 창 회귀 0, 콘솔 오류 0.
+- 대표 스크린샷: `downloads/woobikong_v14_modal_ipad_safari.png`(1366×840), `downloads/woobikong_v14_modal_phone.png`(390×844)
+
 ## 다음에 할 일
 
 - 원화 이어 붙인 영상 연결 (`tpl-music`)
