@@ -1073,6 +1073,156 @@ html.is-fs body.opened .plant{
   .color-dl{font-size:14px;min-height:44px}
 }
 
+/* ---------------- 04 소책자 편집본 — 19쪽 넘김 뷰어 ---------------- */
+body.sheet-booklet .card{padding-top:clamp(22px,1.8vw,24px)}
+.card h2.bv-title{margin-bottom:.3em}
+.bv-lead{margin-bottom:.95em}
+.bv{margin:.7em 0 0}
+.bv-stage{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.2vw,14px)}
+.bv-frame{
+  position:relative;flex:0 1 430px;min-width:0;width:min(100%,430px);height:clamp(300px,50vh,560px);
+  display:flex;align-items:center;justify-content:center;padding:10px;
+  background:rgba(245,239,224,.6);
+  border:1px solid rgba(169,132,63,.2);border-radius:16px;
+  box-shadow:inset 0 1px 6px rgba(120,98,64,.08);
+  overflow:hidden;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;
+}
+.bv-img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block;
+  border-radius:4px;background:#FBF5E6;
+  box-shadow:0 14px 30px -18px rgba(96,74,42,.55),0 1px 0 rgba(255,255,255,.7);
+  cursor:zoom-in;-webkit-user-drag:none;
+}
+.bv-count{
+  position:absolute;right:10px;bottom:10px;
+  padding:.44em .86em .38em;border-radius:99px;
+  background:rgba(255,253,247,.94);border:1px solid rgba(169,132,63,.24);
+  font-size:11.5px;line-height:1;letter-spacing:.12em;color:#7A6640;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 12px -8px rgba(96,74,42,.5);
+  pointer-events:none;
+}
+.bv-nav{
+  width:44px;height:44px;display:grid;place-items:center;flex:none;
+  border-radius:50%;border:1px solid rgba(169,132,63,.28);
+  background:rgba(255,253,247,.92);color:#7A6A52;cursor:pointer;
+  box-shadow:0 4px 12px -8px rgba(120,98,64,.4);
+  transition:background .2s ease,color .2s ease,transform .3s var(--ease-pop),opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bv-nav svg{width:18px;height:18px;display:block}
+.bv-nav:hover:not(:disabled){background:#fff;color:#5B4A33;transform:translateY(-1px)}
+.bv-nav:disabled{opacity:.28;cursor:default}
+.bv-jump{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:3px 4px;
+  margin:12px 0 0;padding:8px 4px;
+  border-top:1px solid rgba(169,132,63,.14);
+  border-bottom:1px solid rgba(169,132,63,.14);
+}
+.bv-num{
+  min-width:30px;height:32px;padding:0 5px;
+  display:inline-grid;place-items:center;
+  border-radius:8px;border:1px solid transparent;background:none;
+  font-family:var(--sans);font-size:12px;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;color:#8A7A62;cursor:pointer;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bv-num:hover{background:rgba(169,132,63,.1);color:#5B4A33}
+.bv-num[aria-current="true"]{
+  background:linear-gradient(150deg,#9CB25C,#7E8F45);color:#fff;font-weight:600;
+  box-shadow:0 6px 12px -8px rgba(110,130,60,.9);
+}
+.bv-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:.85em 0 0}
+.bv-hint{font-size:11.5px;letter-spacing:.04em;color:var(--ink-faint)}
+
+/* 크게 보기 — 화면을 가득 채우는 쪽 보기 */
+.bv-modal{
+  position:fixed;inset:0;z-index:70;
+  display:flex;flex-direction:column;
+  padding:calc(var(--head-bottom,110px) + 10px) clamp(10px,2vw,24px) max(12px,env(safe-area-inset-bottom));
+  background:rgba(250,244,232,.955);
+  -webkit-backdrop-filter:blur(16px) saturate(1.04);
+  backdrop-filter:blur(16px) saturate(1.04);
+  opacity:0;transition:opacity .26s ease;
+}
+.bv-modal[hidden]{display:none}
+.bv-modal.open{opacity:1}
+.bv-modal-top{position:relative;flex:none;height:44px;display:flex;align-items:center;justify-content:center}
+.bv-modal-title{font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:#7A6640}
+.bv-modal-close{
+  position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(169,132,63,.28);background:rgba(255,253,247,.95);
+  color:#7A6A52;display:grid;place-items:center;cursor:pointer;
+  transition:background .2s ease,transform .3s var(--ease-pop),color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bv-modal-close:hover{background:#fff;color:#5B4A33;transform:rotate(90deg)}
+.bv-modal-close svg{width:16px;height:16px;display:block}
+.bv-modal-stage{
+  position:relative;flex:1;min-height:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  touch-action:pan-y;-webkit-user-select:none;user-select:none;
+}
+.bv-modal-img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block;
+  border-radius:5px;background:#FBF5E6;
+  box-shadow:0 24px 60px -30px rgba(70,54,30,.6);
+  cursor:zoom-in;-webkit-user-drag:none;
+}
+.bv-modal.zoomed .bv-modal-stage{overflow:auto;display:block;touch-action:auto;-webkit-overflow-scrolling:touch}
+.bv-modal.zoomed .bv-modal-img{
+  max-width:none;max-height:none;height:min(190%,1400px);width:auto;
+  margin:0 auto;border-radius:0;box-shadow:none;cursor:zoom-out;
+}
+.bv-modal-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(169,132,63,.3);background:rgba(255,253,247,.93);
+  color:#7A6A52;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 8px 18px -10px rgba(90,72,44,.5);
+  transition:background .2s ease,color .2s ease,opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bv-modal-nav svg{width:20px;height:20px;display:block}
+.bv-modal-nav:hover:not(:disabled){background:#fff;color:#5B4A33}
+.bv-modal-nav:disabled{opacity:.24;cursor:default}
+.bv-modal-nav.prev{left:clamp(8px,1.6vw,20px)}
+.bv-modal-nav.next{right:clamp(8px,1.6vw,20px)}
+.bv-modal-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding-top:10px}
+.bv-modal-count{font-size:13px;letter-spacing:.16em;color:#7A6640;font-variant-numeric:tabular-nums}
+.bv-zoom{
+  padding:.55em 1.15em;border-radius:99px;border:1px solid rgba(107,86,52,.28);
+  background:rgba(255,253,247,.88);color:#5B4A33;font-size:12px;letter-spacing:.06em;cursor:pointer;
+  transition:background .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bv-zoom:hover{background:#fff}
+.bv-zoom[aria-pressed="true"]{background:linear-gradient(150deg,#9CB25C,#7E8F45);color:#fff;border-color:transparent}
+
+@media (max-width:560px){
+  .bv-stage{display:block;position:relative}
+  .bv-frame{height:min(46vh,440px);padding:8px}
+  .bv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;background:rgba(255,253,247,.88)}
+  .bv-nav:hover:not(:disabled){transform:translateY(-50%)}
+  .bv-nav[data-bvprev]{left:6px}
+  .bv-nav[data-bvnext]{right:6px}
+  .bv-num{min-width:29px;height:34px;font-size:11.5px}
+  .bv-modal{padding-top:100px}
+  .bv-modal-nav{width:40px;height:40px}
+  .bv-modal-nav.prev{left:4px}
+  .bv-modal-nav.next{right:4px}
+  .bv-modal-title{font-size:12px;letter-spacing:.12em}
+}
+@media (min-width:1200px) and (min-height:860px){
+  .bv-frame{height:clamp(340px,42vh,540px)}
+  .bv-num{min-width:32px;height:34px;font-size:12.5px}
+  .bv-modal-title{font-size:15px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
   .dust{display:none}
@@ -1309,28 +1459,75 @@ html.is-fs body.opened .plant{
   <p class="card-note">화면이 비어 있으면 위 버튼으로 열어 주세요. 플립북 안에서 넘기거나, 오른쪽 위 아이콘으로 전체 화면에 띄울 수 있습니다.</p>
 </template>
 
-<!-- 04 소책자 -->
+<!-- 04 소책자 편집본 -->
 <template id="tpl-booklet">
-  <p class="eyebrow">04 · 나눔 소책자</p>
-  <h2 id="card-title">A4 24쪽, 링제본</h2>
-  <p class="lead">전시장에서 손에 쥐어 드리는 얇은 소책자입니다. 책의 장면을 골라 묶고, 표지에는 초록 완두콩 한 알을 올렸습니다.</p>
-  <figure class="peek">
-    <div class="booklet-demo">
-      <span class="rings" aria-hidden="true"></span>
-      <img src="assets/green-pea.png" alt="초록 완두콩" width="520" height="508">
-      <span class="bt">완두콩의 여행</span>
-      <span class="bs">나눔 소책자 · A4 24쪽</span>
+  <p class="eyebrow">04 · 소책자 편집본</p>
+  <h2 id="card-title" class="bv-title">《완두콩의 여행》 소책자</h2>
+  <p class="lead bv-lead">19쪽 편집본을 원본 그대로 담았습니다. 좌우로 넘기거나 <b>크게 보기</b>로 천천히 읽어 보세요.</p>
+
+  <div class="bv" id="bv">
+    <div class="bv-stage">
+      <button class="bv-nav" type="button" data-bvprev aria-label="이전 쪽">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="bv-frame" id="bvFrame" tabindex="0" aria-label="소책자 쪽 보기. 좌우로 밀어 넘길 수 있습니다.">
+        <img class="bv-img" id="bvImg" src="assets/booklet/page-01.jpg" width="998" height="1400" alt="《완두콩의 여행》 소책자 1쪽" decoding="async" draggable="false">
+        <span class="bv-count" id="bvCount" aria-hidden="true">1 / 19</span>
+      </div>
+      <button class="bv-nav" type="button" data-bvnext aria-label="다음 쪽">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
-  </figure>
-  <ul class="spec">
-    <li><span>형태</span><span>A4 세로 · 24쪽 · 링제본</span></li>
-    <li><span>표지</span><span>초록 완두콩과 제목</span></li>
-    <li><span>구성</span><span>표지 · 원화 · 짧은 글 · 제작 노트</span></li>
-  </ul>
-  <div class="actions">
-    <span class="btn" aria-disabled="true" style="opacity:.55;cursor:default">편집본 PDF 보기 · 준비 중</span>
+    <div class="bv-jump" id="bvJump" role="group" aria-label="쪽 빠른 이동">
+      <button type="button" class="bv-num" data-bvgo="0" aria-label="1쪽" aria-current="true">1</button>
+      <button type="button" class="bv-num" data-bvgo="1" aria-label="2쪽">2</button>
+      <button type="button" class="bv-num" data-bvgo="2" aria-label="3쪽">3</button>
+      <button type="button" class="bv-num" data-bvgo="3" aria-label="4쪽">4</button>
+      <button type="button" class="bv-num" data-bvgo="4" aria-label="5쪽">5</button>
+      <button type="button" class="bv-num" data-bvgo="5" aria-label="6쪽">6</button>
+      <button type="button" class="bv-num" data-bvgo="6" aria-label="7쪽">7</button>
+      <button type="button" class="bv-num" data-bvgo="7" aria-label="8쪽">8</button>
+      <button type="button" class="bv-num" data-bvgo="8" aria-label="9쪽">9</button>
+      <button type="button" class="bv-num" data-bvgo="9" aria-label="10쪽">10</button>
+      <button type="button" class="bv-num" data-bvgo="10" aria-label="11쪽">11</button>
+      <button type="button" class="bv-num" data-bvgo="11" aria-label="12쪽">12</button>
+      <button type="button" class="bv-num" data-bvgo="12" aria-label="13쪽">13</button>
+      <button type="button" class="bv-num" data-bvgo="13" aria-label="14쪽">14</button>
+      <button type="button" class="bv-num" data-bvgo="14" aria-label="15쪽">15</button>
+      <button type="button" class="bv-num" data-bvgo="15" aria-label="16쪽">16</button>
+      <button type="button" class="bv-num" data-bvgo="16" aria-label="17쪽">17</button>
+      <button type="button" class="bv-num" data-bvgo="17" aria-label="18쪽">18</button>
+      <button type="button" class="bv-num" data-bvgo="18" aria-label="19쪽">19</button>
+    </div>
+    <div class="bv-actions">
+      <button class="btn primary" type="button" data-bvbig>크게 보기</button>
+      <span class="bv-hint">← → 키 · 좌우로 밀어 넘기기</span>
+    </div>
   </div>
-  <p class="card-note">편집본 PDF가 완성되면 이 자리에 연결됩니다. 지금은 화면 구성만 놓아 둔 자리입니다.</p>
+
+  <p class="card-note">원본 PDF(612×858.8pt · 19쪽)를 쪽마다 이미지로 그대로 옮긴 화면입니다. 그림과 글은 새로 그리지 않았습니다.</p>
+
+  <div class="bv-modal" id="bvModal" hidden>
+    <div class="bv-modal-top">
+      <span class="bv-modal-title">04 · 소책자 편집본</span>
+      <button class="bv-modal-close" type="button" aria-label="크게 보기 닫기" data-bvclose>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="bv-modal-nav prev" type="button" data-bvprev aria-label="이전 쪽">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="bv-modal-stage" id="bvModalStage">
+      <img class="bv-modal-img" id="bvModalImg" alt="《완두콩의 여행》 소책자 1쪽" draggable="false" decoding="async">
+    </div>
+    <button class="bv-modal-nav next" type="button" data-bvnext aria-label="다음 쪽">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="bv-modal-bar">
+      <button class="bv-zoom" type="button" data-bvzoom aria-pressed="false">확대</button>
+      <span class="bv-modal-count" id="bvModalCount">1 / 19</span>
+    </div>
+  </div>
 </template>
 
 <!-- 02 제작과정 -->
@@ -1893,10 +2090,15 @@ html.is-fs body.opened .plant{
     if (!tpl) return;
     if (!opened) openConstellation(true);
     currentSheet = id;
+    body.classList.toggle('sheet-booklet', id === 'booklet');
     clearTimeout(hideTimer);
     lastFocus = document.activeElement;
+    // 앞 창에서 소책자 크게 보기를 켜 둔 채 다른 창이 열리면 잠금을 풀어 둔다
+    if (bv && bv.modal) { clearTimeout(bvHideTimer); body.classList.remove('locked'); }
+    bv = null;
     cardBody.innerHTML = '';
     cardBody.appendChild(tpl.content.cloneNode(true));
+    if (id === 'booklet') bvInit();
 
     layer.hidden = false;
     card.scrollTop = 0;
@@ -1941,6 +2143,12 @@ html.is-fs body.opened .plant{
 
   function closeSheet(goHome){
     if (layer.hidden) return;
+    if (bv && bv.modal && !bv.modal.hidden) {
+      clearTimeout(bvHideTimer);
+      bv.modal.hidden = true;
+      bv.modal.classList.remove('open', 'zoomed');
+      body.classList.remove('locked');
+    }
     if (bgmResume) {
       bgmResume = false;
       audioEl.play().then(function(){
@@ -1951,7 +2159,7 @@ html.is-fs body.opened .plant{
     var a = cardBody.querySelector('audio');
     if (a) { try { a.pause(); } catch(e){} }
     layer.classList.remove('open');
-    body.classList.remove('sheet-open');
+    body.classList.remove('sheet-open', 'sheet-booklet');
     currentSheet = null;
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     hideTimer = setTimeout(function(){
@@ -1979,6 +2187,162 @@ html.is-fs body.opened .plant{
     if (e.target.closest('[data-close]')) { e.preventDefault(); closeSheet(false); }
   });
 
+  /* ---------------- 04 소책자 편집본 — 19쪽 넘김 뷰어 ---------------- */
+  var BV_TOTAL = 19;
+  var bv = null, bvSuppressClick = false, bvHideTimer = 0;
+
+  function bvFile(i){
+    var n = i + 1;
+    return 'assets/booklet/page-' + (n < 10 ? '0' + n : n) + '.jpg';
+  }
+
+  function bvInit(){
+    bv = null;
+    var root = cardBody.querySelector('#bv');
+    if (!root) return;
+    bv = {
+      idx: 0, zoomed: false, cache: {},
+      root: root,
+      img: cardBody.querySelector('#bvImg'),
+      count: cardBody.querySelector('#bvCount'),
+      frame: cardBody.querySelector('#bvFrame'),
+      nums: Array.prototype.slice.call(cardBody.querySelectorAll('[data-bvgo]')),
+      prevs: Array.prototype.slice.call(cardBody.querySelectorAll('[data-bvprev]')),
+      nexts: Array.prototype.slice.call(cardBody.querySelectorAll('[data-bvnext]')),
+      modal: cardBody.querySelector('#bvModal'),
+      modalImg: cardBody.querySelector('#bvModalImg'),
+      modalCount: cardBody.querySelector('#bvModalCount'),
+      modalStage: cardBody.querySelector('#bvModalStage'),
+      zoomBtn: cardBody.querySelector('[data-bvzoom]'),
+      bigBtn: cardBody.querySelector('[data-bvbig]'),
+      closeBtn: cardBody.querySelector('.bv-modal-close')
+    };
+    bvBindSwipe(bv.frame, function(dir){ if (bv) bvStep(dir); });
+    bvBindSwipe(bv.modalStage, function(dir){ if (bv && !bv.zoomed) bvStep(dir); });
+    bvRender(false);
+  }
+
+  function bvPreload(i){
+    if (!bv || i < 0 || i >= BV_TOTAL) return;
+    var src = bvFile(i);
+    if (bv.cache[src]) return;
+    var im = new Image();
+    im.decoding = 'async';
+    im.src = src;
+    bv.cache[src] = im;
+  }
+
+  function bvPutImage(el, i){
+    var src = bvFile(i);
+    if (el.getAttribute('src') !== src) el.setAttribute('src', src);
+    el.setAttribute('alt', '《완두콩의 여행》 소책자 ' + (i + 1) + '쪽');
+  }
+
+  function bvRender(announce){
+    if (!bv) return;
+    var i = bv.idx;
+    bvPutImage(bv.img, i);
+    if (bv.count) bv.count.textContent = (i + 1) + ' / ' + BV_TOTAL;
+    if (bv.modal && !bv.modal.hidden) {
+      bvPutImage(bv.modalImg, i);
+      if (bv.modalCount) bv.modalCount.textContent = (i + 1) + ' / ' + BV_TOTAL;
+    }
+    bv.nums.forEach(function(b, k){
+      if (k === i) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+    bv.prevs.forEach(function(b){ b.disabled = (i === 0); });
+    bv.nexts.forEach(function(b){ b.disabled = (i === BV_TOTAL - 1); });
+    bvPreload(i + 1); bvPreload(i + 2); bvPreload(i - 1);
+    if (announce) live.textContent = '소책자 ' + (i + 1) + '쪽 / ' + BV_TOTAL + '쪽';
+  }
+
+  function bvGo(i, announce){
+    if (!bv) return;
+    i = Math.max(0, Math.min(BV_TOTAL - 1, i));
+    if (i === bv.idx) return;
+    bv.idx = i;
+    if (bv.zoomed) bvZoom(false);
+    bvRender(announce !== false);
+  }
+  function bvStep(d){ if (bv) bvGo(bv.idx + d); }
+
+  function bvZoom(on){
+    if (!bv) return;
+    bv.zoomed = !!on;
+    bv.modal.classList.toggle('zoomed', bv.zoomed);
+    if (bv.zoomBtn) {
+      bv.zoomBtn.setAttribute('aria-pressed', bv.zoomed ? 'true' : 'false');
+      bv.zoomBtn.textContent = bv.zoomed ? '맞춤' : '확대';
+    }
+    if (bv.modalStage) { bv.modalStage.scrollTop = 0; bv.modalStage.scrollLeft = 0; }
+  }
+
+  function bvOpenBig(){
+    if (!bv) return;
+    clearTimeout(bvHideTimer);
+    if (!bv.modal.hidden && bv.modal.classList.contains('open')) return;
+    bv.modal.hidden = false;
+    bvPutImage(bv.modalImg, bv.idx);
+    if (bv.modalCount) bv.modalCount.textContent = (bv.idx + 1) + ' / ' + BV_TOTAL;
+    bvZoom(false);
+    if (bv.root) bv.root.style.visibility = 'hidden';
+    body.classList.add('locked');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (bv && !bv.modal.hidden) bv.modal.classList.add('open'); }); });
+    live.textContent = '소책자를 크게 열었습니다. ' + (bv.idx + 1) + '쪽 / ' + BV_TOTAL + '쪽';
+    if (bv.closeBtn) bv.closeBtn.focus({ preventScroll: true });
+  }
+
+  function bvCloseBig(){
+    if (!bv || bv.modal.hidden) return;
+    var m = bv.modal;
+    m.classList.remove('open');
+    bvZoom(false);
+    body.classList.remove('locked');
+    if (bv.root) bv.root.style.visibility = '';
+    bvHideTimer = setTimeout(function(){ if (bv && bv.modal === m && !m.classList.contains('open')) m.hidden = true; }, 260);
+    if (bv.bigBtn) bv.bigBtn.focus({ preventScroll: true });
+    live.textContent = '소책자 창으로 돌아왔습니다. ' + (bv.idx + 1) + '쪽 / ' + BV_TOTAL + '쪽';
+  }
+
+  function bvBindSwipe(el, cb){
+    if (!el) return;
+    var sx = 0, sy = 0, on = false, moved = false;
+    el.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1) { on = false; return; }
+      on = true; moved = false;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener('touchmove', function(e){
+      if (!on || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        on = false; moved = true;
+        cb(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    el.addEventListener('touchend', function(){
+      if (moved) { bvSuppressClick = true; setTimeout(function(){ bvSuppressClick = false; }, 380); }
+      on = false; moved = false;
+    }, { passive: true });
+    el.addEventListener('touchcancel', function(){ on = false; moved = false; }, { passive: true });
+  }
+
+  cardBody.addEventListener('click', function(e){
+    if (!bv) return;
+    if (bvSuppressClick) { bvSuppressClick = false; return; }
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-bvprev]')) { e.preventDefault(); bvStep(-1); return; }
+    if (t.closest('[data-bvnext]')) { e.preventDefault(); bvStep(1); return; }
+    var num = t.closest('[data-bvgo]');
+    if (num) { e.preventDefault(); bvGo(parseInt(num.getAttribute('data-bvgo'), 10) || 0); return; }
+    if (t.closest('[data-bvbig]') || t.closest('#bvImg')) { e.preventDefault(); bvOpenBig(); return; }
+    if (t.closest('[data-bvzoom]')) { e.preventDefault(); bvZoom(!bv.zoomed); return; }
+    if (t.closest('#bvModalImg')) { e.preventDefault(); bvZoom(!bv.zoomed); return; }
+    if (t.closest('[data-bvclose]')) { e.preventDefault(); bvCloseBig(); return; }
+  });
+
   document.addEventListener('keydown', function(e){
     if (!qrLayer.hidden) {
       if (e.key === 'Escape') { e.preventDefault(); closeQr(); return; }
@@ -1996,9 +2360,18 @@ html.is-fs body.opened .plant{
     if (layer.hidden) return;
     if (e.key === 'Escape') {
       e.preventDefault();
+      if (bv && bv.modal && !bv.modal.hidden) { bvCloseBig(); return; }
       var bigFl = cardBody.querySelector('#flip.big');
       if (bigFl) { bigFl.classList.remove('big'); document.body.classList.remove('locked'); return; }
       closeSheet(false); return;
+    }
+    if (currentSheet === 'booklet' && bv && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End')) {
+      e.preventDefault();
+      if (e.key === 'ArrowLeft') bvStep(-1);
+      else if (e.key === 'ArrowRight') bvStep(1);
+      else if (e.key === 'Home') bvGo(0);
+      else bvGo(BV_TOTAL - 1);
+      return;
     }
     if (e.key === 'Tab') {
       var nodesF = card.querySelectorAll('a[href], button:not([disabled]), iframe, audio, [tabindex]:not([tabindex="-1"])');

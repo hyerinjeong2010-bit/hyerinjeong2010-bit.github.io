@@ -57,6 +57,7 @@ woobikong_web/
 │   ├── pea-star.png/.webp     일곱 알이 모두 같은 완두콩 (기본콩)
 │   ├── book-cover.jpg         실제 책 앞표지 300dpi 원본(1000px로 축소)
 │   ├── green-pea.png/.webp    소책자 표지의 초록 완두콩
+│   ├── booklet/page-01.jpg ~ page-19.jpg   소책자 편집본 19쪽 (998×1400 JPEG, 원본 PDF 그대로 · 합계 3.31MB)
 │   ├── woobikong.png/.webp    확정 갸우뚱 우비콩
 │   ├── coloring-preview.jpg   (이전 A4 세로 8칸 미리보기 — 지금 화면에서는 쓰지 않음)
 │   ├── coloring-tilted-line.jpg / coloring-front-line.jpg   우비콩 흑백 선화 도안 2종 (원본 JPG 그대로)
@@ -84,7 +85,7 @@ woobikong_web/
 | `01 작가 이야기` | `#author` | 작가 이야기 3문단 + 캐릭터 그림(`hyerin-author`) + 에필로그 인용 |
 | `02 제작 과정` | `#process` | 기획 노트 9단계 · 사람/AI 분담 · 판권지 문장 · 원화 2장 |
 | `03 그림책` | `#book` | Heyzine 플립북 임베드 + `책 크게 보기`(전체 화면) + 새 창 버튼 |
-| `04 소책자 편집본` | `#booklet` | 초록 콩 표지 미리보기 · 편집본 PDF는 `준비 중` 자리 |
+| `04 소책자 편집본` | `#booklet` | 19쪽 소책자 뷰어 — 이전/다음 · 키보드 ←→ · 좌우 스와이프 · 1~19 점프바 · `크게 보기`(확대 모달) |
 | `05 우비콩` | `#character` | 캐릭터 소개 + 함께 만든 작은 굿즈(키링 2종·코롯토 2종 사진 카드 · 책 쪽수 배지) + 실물 사진 자리 |
 | `06 음악·영상` | `#music` | `assets/yeolilgop-song.mp3` 실제 재생 + 가사. 영상은 자리만 |
 | `07 색칠하기` | `#coloring` | 우비 소개 문구 + 우비콩 도안 4종 2×2 그리드(`coloring-tilted-line`·`coloring-front-line`·`coloring-tilted-raincoat`·`coloring-front-raincoat`, 각 다운로드). A4 세로 8칸 PDF 섹션은 화면에서 제거(자산 파일은 `assets/`에 보관) |
@@ -340,9 +341,23 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 - **검증(Chromium 헤드리스)**: 1366×1024 · 820×1180 · 1180×820 · 390×844 모두 — 4장 로드·원본 해상도(1312×1199 / 1293×1217 / 591×827 / 1654×827), `object-fit:contain`, 상자 비율=원본 비율(오차 <1%), 상자=그림 영역(잘림 0), 카드 밖 넘침 0, 글자 넘침 0, 가로 스크롤 0, 콘솔 오류 0 · 실패 요청 0. 상단 소개 3문단·`woobikong.png` 그대로.
 - 대표 스크린샷: `downloads/woobikong_v12_goods_ipad13.png`, `downloads/woobikong_v12_goods_phone.png`
 
+## 2026-12-20 추가 확인 ⑫ — 04 소책자 편집본 19쪽 웹 뷰어
+
+- **PDF → 이미지**: 보내 주신 소책자 출력본 PDF(`612×858.8pt` · 19쪽 · 약 27.5MB)를 PyMuPDF로 쪽마다 렌더링해 `assets/booklet/page-01.jpg` ~ `page-19.jpg`(998×1400, JPEG progressive, 품질 76~80)로 저장. 19장 합계 3,466,292B(3.31MB), 장당 39~220KB(가벼운 흰 바탕 쪽은 작게). 원본 페이지를 그대로 옮겼고 재단선·인쇄 표시는 없으며(여백은 책 디자인 그대로) 그림·글을 새로 그리지 않았습니다.
+- **`#tpl-booklet` 전면 교체**: 임시 문구·표지 데모·`준비 중` 버튼을 19쪽 뷰어로 교체. eyebrow `04 · 소책자 편집본`, 제목 `《완두콩의 여행》 소책자`.
+- **뷰어 기능** (바닐라 JS, 외부 라이브러리 0, 100% 오프라인):
+  - 프레임 안 현재 쪽 `object-fit: contain`(998:1400 비율 유지·잘림 0), 우하단 쪽수 `1 / 19`
+  - 이전/다음 버튼(양 끝 비활성) · 키보드 `←`/`→`(Home/End로 첫·끝 쪽)
+  - 모바일 좌우 스와이프(44px 이상·가로 우세일 때만 넘김 — 세로 스크롤 방해 없음)
+  - 하단 1~19 숫자 점프바(현재 쪽 초록 알약 표시)
+  - `크게 보기` — 화면을 가득 채우는 모달: 이전/다음 · `1 / 19` · `확대`/`맞춤`(쪽을 1.9배, 원본 1400px 상한까지 키워 스크롤해 읽기, 그림을 눌러도 전환) · ESC/×로 닫기(모달 먼저, 다시 ESC면 창 닫기)
+  - 다음 쪽 미리 불러오기(`new Image()` 캐시로 다음·다다음·이전 쪽을 미리 로딩)
+  - 1366×1024(13인치)에서 카드 안에 제목·쪽·점프바·`크게 보기`까지 스크롤 없이 들어오도록 간격 조정(`body.sheet-booklet .card` 위 여백 24px, 13인치 `.bv-frame` 42vh=430px, 프레임 430px 중앙 정렬)
+- **검증(Chromium 헤드리스)**: 1366×1024 · 390×844 — 1쪽→2쪽, 10쪽, 19쪽(다음 버튼 비활성), Home/End, 키보드 ←/→, 스와이프(좌·우·세로·짧은 스와이프), 모달 열기·이동·확대/맞춤·ESC 2단계 닫기, 가로 넘침 0, 콘솔 오류 0, 실패 요청 0. 다른 섹션(01~03, 05~07, QR 창, 크레딧) 회귀 0.
+- 대표 스크린샷: `downloads/woobikong_v13_booklet_ipad13.png`, `downloads/woobikong_v13_booklet_phone.png`
+
 ## 다음에 할 일
 
-- 소책자 편집본 PDF 연결 (`tpl-booklet` 의 `준비 중` 버튼)
 - 원화 이어 붙인 영상 연결 (`tpl-music`)
 - 굿즈 실물 사진 (`tpl-character` 의 점선 자리 `.goods-photo-slot`), 장면별 제작 노트·원화 갤러리 (`tpl-process`)
 
