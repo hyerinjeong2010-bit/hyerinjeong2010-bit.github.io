@@ -1230,6 +1230,209 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
   .bv-modal-title{font-size:15px}
 }
 
+/* ---------------- 02 제작 과정 — 단계 카드 · 65쪽 상세 보기 모달 ---------------- */
+.pv-toc{
+  display:flex;align-items:center;gap:13px;width:100%;margin:0 0 1.15em;padding:10px 14px 10px 10px;
+  border:1px solid rgba(169,132,63,.28);border-radius:15px;background:rgba(255,253,247,.7);
+  text-align:left;cursor:pointer;color:inherit;font-family:inherit;
+  box-shadow:0 10px 20px -18px rgba(110,88,54,.5);
+  transition:background .2s ease,border-color .2s ease,transform .25s var(--ease-pop);
+  -webkit-tap-highlight-color:transparent;
+}
+.pv-toc:hover{background:#fffdf7;border-color:rgba(169,132,63,.5);transform:translateY(-1px)}
+.pv-toc-thumb{
+  flex:none;width:46px;height:65px;border-radius:5px;overflow:hidden;background:#FBF5E6;
+  border:1px solid rgba(169,132,63,.22);box-shadow:0 3px 8px -4px rgba(90,72,44,.45);
+}
+.pv-toc-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.pv-toc-txt{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.pv-toc-txt b{font-family:var(--serif);font-weight:400;font-size:15.5px;letter-spacing:.04em;color:#54452F;line-height:1.35}
+.pv-toc-txt span{font-size:11.5px;letter-spacing:.03em;color:var(--ink-faint);line-height:1.5}
+.pv-toc-go{margin-left:auto;flex:none;font-size:11.5px;letter-spacing:.08em;color:var(--gold);white-space:nowrap}
+.psteps{list-style:none;margin:1.2em 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pstep-item{
+  border:1px solid rgba(169,132,63,.2);border-radius:15px;background:rgba(255,255,255,.56);
+  box-shadow:0 10px 22px -20px rgba(110,88,54,.55);
+  transition:border-color .2s ease,box-shadow .25s ease,background .2s ease;
+}
+.pstep-item:hover{border-color:rgba(169,132,63,.42);background:rgba(255,255,255,.8);box-shadow:0 14px 26px -20px rgba(110,88,54,.62)}
+.pstep{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;
+  width:100%;padding:13px 15px 11px 14px;border:0;background:transparent;cursor:pointer;
+  font-family:inherit;text-align:left;color:inherit;border-radius:15px;
+  -webkit-tap-highlight-color:transparent;
+}
+.pv-toc:focus-visible,.pstep:focus-visible,.pchip:focus-visible,
+.pv-close:focus-visible,.pv-nav:focus-visible,.pv-zoom:focus-visible,.pv-chip:focus-visible,.pv-stagebtn:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+.pstep-num{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:21px;line-height:1;
+  color:#7A5E22;background:radial-gradient(circle at 35% 30%,#FBF0C9,#EAD08A);
+  border:1px solid rgba(169,132,63,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+  padding-top:1px;
+}
+.pstep-name{display:block;font-family:var(--serif);font-weight:400;font-size:15.5px;letter-spacing:.03em;color:#4F4435;line-height:1.4;word-break:keep-all}
+.pstep-badge{
+  font-size:11px;letter-spacing:.05em;color:#7A6638;font-variant-numeric:tabular-nums;
+  padding:3px 9px;border-radius:99px;background:rgba(240,203,117,.24);border:1px solid rgba(169,132,63,.25);white-space:nowrap;
+}
+.pstep-go{font-size:11.5px;letter-spacing:.05em;color:var(--gold);white-space:nowrap}
+.pstep:hover .pstep-go{color:#7A5E22}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 13px 60px}
+.pchip{
+  font-family:inherit;font-size:11.5px;letter-spacing:.02em;line-height:1.4;color:#61543F;
+  padding:5px 10px;border-radius:99px;border:1px solid rgba(169,132,63,.24);
+  background:rgba(250,244,229,.66);cursor:pointer;text-align:left;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pchip:hover{background:#fff;border-color:rgba(169,132,63,.5);color:#4B4137}
+.pchip b{font-weight:600;color:var(--gold);margin-right:.12em;font-variant-numeric:tabular-nums}
+
+/* 65쪽 상세 보기 — 화면을 가득 채우는 모달 (body 직속) */
+.pv-modal{
+  position:fixed;inset:0;z-index:97;
+  width:100%;height:100vh;height:100dvh;max-height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;
+  padding:max(12px,env(safe-area-inset-top)) clamp(12px,2.5vw,28px) max(14px,env(safe-area-inset-bottom));
+  background:linear-gradient(168deg,#FDF8ED 0%,#FAF2E1 56%,#F3E8D1 100%);
+  opacity:0;transition:opacity .26s ease;
+}
+.pv-modal[hidden]{display:none}
+.pv-modal.open{opacity:1}
+body.pv-modal-open{overflow:hidden}
+body.pv-modal-open .head,
+body.pv-modal-open .topctl,
+body.pv-modal-open .sack,
+body.pv-modal-open .hint,
+body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
+.pv-top{position:relative;flex:none;min-height:46px;display:flex;align-items:center;justify-content:center;padding:0 54px;text-align:center}
+.pv-titles{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.pv-stage{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:#7A6640;line-height:1.3}
+.pv-item{font-size:11.5px;letter-spacing:.05em;color:#9A8A70;line-height:1.4}
+.pv-close{
+  position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(169,132,63,.28);background:rgba(255,253,247,.95);
+  color:#7A6A52;display:grid;place-items:center;cursor:pointer;
+  transition:background .2s ease,transform .3s var(--ease-pop),color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pv-close:hover{background:#fff;color:#5B4A33;transform:rotate(90deg)}
+.pv-close svg{width:16px;height:16px;display:block}
+.pv-chips{
+  flex:none;display:flex;gap:6px;overflow-x:auto;width:fit-content;max-width:100%;
+  margin:6px auto 8px;padding:2px 2px 4px;justify-content:flex-start;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.pv-chips[hidden]{display:none}
+.pv-chips::-webkit-scrollbar{display:none}
+.pv-chip{
+  flex:none;font-family:inherit;font-size:11.5px;letter-spacing:.02em;line-height:1.4;color:#6A5C45;
+  padding:6px 12px;border-radius:99px;border:1px solid rgba(169,132,63,.26);
+  background:rgba(255,253,247,.72);cursor:pointer;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;transition:background .18s,color .18s,border-color .18s;
+}
+.pv-chip b{font-weight:600;color:var(--gold);margin-right:.12em;font-variant-numeric:tabular-nums}
+.pv-chip:hover{background:#fff}
+.pv-chip[aria-current="true"]{background:linear-gradient(150deg,#9CB25C,#7E8F45);color:#fff;border-color:transparent;box-shadow:0 6px 12px -8px rgba(110,130,60,.9)}
+.pv-chip[aria-current="true"] b{color:rgba(255,255,255,.86)}
+.pv-stage-wrap{position:relative;flex:1;min-height:0;display:flex;align-items:stretch}
+.pv-scroll{
+  position:relative;flex:1;min-width:0;min-height:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  touch-action:pan-y;-webkit-user-select:none;user-select:none;
+}
+.pv-img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block;border-radius:5px;background:#FBF5E6;
+  box-shadow:0 24px 60px -30px rgba(70,54,30,.6);
+  cursor:zoom-in;-webkit-user-drag:none;
+}
+.pv-modal.zoomed .pv-scroll{overflow:auto;display:block;touch-action:auto;-webkit-overflow-scrolling:touch;cursor:grab}
+.pv-modal.zoomed .pv-scroll.dragging{cursor:grabbing}
+.pv-modal.zoomed .pv-img{max-width:none;max-height:none;width:auto;height:auto;margin:0 auto;border-radius:0;box-shadow:none;cursor:zoom-out}
+.pv-loading{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  font-size:12px;letter-spacing:.12em;color:var(--ink-faint);pointer-events:none;
+  background:rgba(255,253,247,.92);padding:7px 14px;border-radius:99px;border:1px solid rgba(169,132,63,.22);
+}
+.pv-loading[hidden]{display:none}
+.pv-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(169,132,63,.3);background:rgba(255,253,247,.93);
+  color:#7A6A52;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 8px 18px -10px rgba(90,72,44,.5);
+  transition:background .2s ease,color .2s ease,opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pv-nav svg{width:20px;height:20px;display:block}
+.pv-nav:hover:not(:disabled){background:#fff;color:#5B4A33}
+.pv-nav:disabled{opacity:.24;cursor:default}
+.pv-nav.prev{left:clamp(0px,1vw,14px)}
+.pv-nav.next{right:clamp(0px,1vw,14px)}
+.pv-bar{flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;padding-top:10px}
+.pv-zoom{
+  padding:.55em 1.15em;min-height:36px;border-radius:99px;border:1px solid rgba(107,86,52,.28);
+  background:rgba(255,253,247,.88);color:#5B4A33;font-size:12px;letter-spacing:.06em;cursor:pointer;font-family:inherit;
+  transition:background .2s ease;-webkit-tap-highlight-color:transparent;
+}
+.pv-zoom:hover{background:#fff}
+.pv-zoom[aria-pressed="true"]{background:linear-gradient(150deg,#9CB25C,#7E8F45);color:#fff;border-color:transparent}
+.pv-count{display:flex;align-items:baseline;gap:8px;color:#7A6640;font-variant-numeric:tabular-nums}
+.pv-count b{font-size:13px;font-weight:600;letter-spacing:.14em}
+.pv-count small{font-size:11px;letter-spacing:.06em;color:#9A8A70}
+.pv-stages{display:flex;gap:6px;align-items:center}
+.pv-stagebtn{
+  padding:.42em .8em;min-height:34px;border-radius:99px;border:1px solid rgba(169,132,63,.24);
+  background:rgba(255,253,247,.72);color:#6A5C45;font-family:inherit;font-size:11px;letter-spacing:.03em;cursor:pointer;white-space:nowrap;
+  transition:background .18s,color .18s;-webkit-tap-highlight-color:transparent;
+}
+.pv-stagebtn:hover:not(:disabled){background:#fff;color:#4B4137}
+.pv-stagebtn:disabled{opacity:.32;cursor:default}
+@media (max-width:560px){
+  .pv-top{padding:0 48px;min-height:44px}
+  .pv-stage{font-size:13px;letter-spacing:.1em}
+  .pv-item{font-size:10.5px}
+  .pv-nav{width:40px;height:40px}
+  .pv-nav.prev{left:0}
+  .pv-nav.next{right:0}
+  .pv-bar{gap:6px 8px;padding-top:8px}
+  .pv-count{gap:6px}
+  .pv-count b{font-size:12px}
+  .pv-count small{font-size:10px}
+  .pv-zoom{font-size:11.5px;padding:.5em .9em;min-height:34px}
+  .pv-stagebtn{padding:.4em .6em;font-size:10.5px;min-height:32px}
+  .pv-chip{font-size:11px;padding:6px 10px}
+  .pstep{padding:11px 12px 9px;gap:10px}
+  .pstep-num{width:30px;height:30px;font-size:18px}
+  .pstep-name{font-size:14.5px}
+  .pstep-go{font-size:11px}
+  .pchips{padding:0 12px 11px 52px}
+  .pchip{font-size:11px}
+  .pv-toc{padding:8px 12px 8px 8px;gap:11px}
+  .pv-toc-txt b{font-size:14.5px}
+  .pv-toc-go{display:none}
+}
+@media (min-width:1200px) and (min-height:860px){
+  .pv-stage{font-size:17px}
+  .pv-item{font-size:12.5px}
+  .pv-chip{font-size:12.5px;padding:7px 14px}
+  .pv-count b{font-size:14.5px}
+  .pv-count small{font-size:12px}
+  .pv-zoom{font-size:13px;min-height:38px}
+  .pv-stagebtn{font-size:12px;min-height:36px}
+  .pstep-num{width:38px;height:38px;font-size:23px}
+  .pstep-name{font-size:17px}
+  .pstep-badge{font-size:12px}
+  .pstep-go{font-size:12.5px}
+  .pchip{font-size:12.5px}
+  .pv-toc-txt b{font-size:17px}
+  .pv-toc-txt span{font-size:12.5px}
+  .pv-toc-go{font-size:12.5px}
+  .pv-toc-thumb{width:50px;height:71px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
   .dust{display:none}
@@ -1455,6 +1658,40 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
   </div>
 </div>
 
+<!-- 02 제작 과정 — 65쪽 상세 보기 모달 (body 직속: 카드 안 transform/overflow에 갇히지 않도록) -->
+<div class="pv-modal" id="pvModal" role="dialog" aria-modal="true" aria-labelledby="pvStage" hidden>
+  <div class="pv-top">
+    <div class="pv-titles">
+      <span class="pv-stage" id="pvStage">02 · 책 전체 기획하기</span>
+      <span class="pv-item" id="pvItem">2-1 참고할 책 찾아보기</span>
+    </div>
+    <button class="pv-close" type="button" aria-label="상세 보기 닫기" data-pvclose>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="pv-chips" id="pvChips" role="group" aria-label="세부 항목 바로가기" hidden></div>
+  <div class="pv-stage-wrap">
+    <div class="pv-scroll" id="pvScroll">
+      <img class="pv-img" id="pvImg" alt="《완두콩의 여행》 제작 과정 기록 1쪽" draggable="false" decoding="async">
+    </div>
+    <span class="pv-loading" id="pvLoading" hidden>쪽을 불러오는 중…</span>
+    <button class="pv-nav prev" type="button" data-pvprev aria-label="이전 쪽">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="pv-nav next" type="button" data-pvnext aria-label="다음 쪽">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="pv-bar">
+    <button class="pv-zoom" type="button" data-pvzoom aria-pressed="false">확대</button>
+    <span class="pv-count"><b id="pvCount">1 / 1</b><small id="pvPdfPage">PDF p.1 / 65</small></span>
+    <span class="pv-stages">
+      <button class="pv-stagebtn" type="button" data-pvstage="-1">‹ 이전 단계</button>
+      <button class="pv-stagebtn" type="button" data-pvstage="1">다음 단계 ›</button>
+    </span>
+  </div>
+</div>
+
 <p class="sr" id="live" role="status" aria-live="polite"></p>
 
 <!-- ============================ 오버레이 ============================ -->
@@ -1542,17 +1779,126 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
 <template id="tpl-process">
   <p class="eyebrow">02 · 제작과정</p>
   <h2 id="card-title">열일곱, 기억을 책으로</h2>
-  <p class="lead">책을 만들기 전, 노션에 프로젝트 DB를 하나 만들고 아홉 개의 질문에 답을 채워 가며 일을 정리했습니다.</p>
-  <ol class="steps">
-    <li><b>프로젝트 시작하기</b><span>이번 프로젝트 정리하기 · 전체 일정 정하기</span></li>
-    <li><b>책 전체 기획하기</b><span>참고 도서 세 권 비교하기 · 구성 방식 · 크기 · 분량 정하기</span></li>
-    <li><b>세계관과 등장인물 정하기</b><span>현실의 농촌과 사라지는 것들 위에, 말하는 콩 열네 알을 올리기</span></li>
-    <li><b>그림 방식 정하기</b><span>참고할 그림 찾기 · 우리 책의 그림 느낌 · 그림 만드는 방법</span></li>
-    <li><b>캐릭터 디자인하기</b><span>열네 알이 같은 얼굴이 되지 않도록 옷과 소품으로 개성을 나누기</span></li>
-    <li><b>이야기 구조 설계하기</b><span>창고에서의 닷새와 실제 1년, 두 겹의 이야기 겹쳐 놓기</span></li>
-    <li><b>이야기 세부 제작하기</b><span>통합 콘티 · 원고 제작 · 페이지 순서와 쪽수 맞추기</span></li>
-    <li><b>책으로 완성하기</b><span>최종 페이지 순서 · 표지 · 인쇄와 제본 준비</span></li>
-    <li><b>프로젝트 마무리하기</b><span>결과물 정리 · 전시 준비 · 돌아보기</span></li>
+  <p class="lead">《완두콩의 여행》이 만들어지기까지의 기록입니다. 노션에 정리한 제작 과정 전체 65쪽(목차 1쪽 포함)을 9단계·20개 항목 그대로 옮겼습니다. 단계를 누르면 상세 창이 열리고, 쪽을 넘기며 확대해 읽을 수 있습니다.</p>
+  <button class="pv-toc" type="button" data-pv-open="1" aria-label="전체 목차 열기 — 동화책 개인프로젝트 기획자료조사DB">
+    <span class="pv-toc-thumb"><img src="assets/process/page-01.jpg" alt="" width="1155" height="1634" loading="lazy"></span>
+    <span class="pv-toc-txt">
+      <b>전체 목차 · 동화책 개인프로젝트</b>
+      <span>기획자료조사DB — 9단계 20개 항목, 전체 65쪽</span>
+    </span>
+    <span class="pv-toc-go" aria-hidden="true">열어 보기 ›</span>
+  </button>
+  <ol class="psteps">
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="2" aria-label="1단계 프로젝트 시작하기 — 2쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">1</span>
+        <span class="pstep-name">프로젝트 시작하기</span>
+        <span class="pstep-badge">2쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="1단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="2"><b>1-1</b> 이번 프로젝트 정리하기</button>
+        <button class="pchip" type="button" data-pv-open="3"><b>1-2</b> 전체 일정 정하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="4" aria-label="2단계 책 전체 기획하기 — 10쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">2</span>
+        <span class="pstep-name">책 전체 기획하기</span>
+        <span class="pstep-badge">10쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="2단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="4"><b>2-1</b> 참고할 책 찾아보기</button>
+        <button class="pchip" type="button" data-pv-open="10"><b>2-2</b> 책의 구성방식 정하기</button>
+        <button class="pchip" type="button" data-pv-open="11"><b>2-3</b> 책의 크기와 형태 정하기</button>
+        <button class="pchip" type="button" data-pv-open="12"><b>2-4</b> 책 전체 분량 정하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="14" aria-label="3단계 세계관과 등장인물 정하기 — 4쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">3</span>
+        <span class="pstep-name">세계관과 등장인물 정하기</span>
+        <span class="pstep-badge">4쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="3단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="14"><b>3-1</b> 이 책의 세계 정하기</button>
+        <button class="pchip" type="button" data-pv-open="16"><b>3-2</b> 등장 캐릭터 정하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="18" aria-label="4단계 그림 방식 정하기 — 7쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">4</span>
+        <span class="pstep-name">그림 방식 정하기</span>
+        <span class="pstep-badge">7쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="4단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="18"><b>4-1</b> 참고할 그림 찾아보기</button>
+        <button class="pchip" type="button" data-pv-open="21"><b>4-2</b> 우리 책의 그림 느낌 정하기</button>
+        <button class="pchip" type="button" data-pv-open="23"><b>4-3</b> 그림 만드는 방법 정하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="25" aria-label="5단계 캐릭터 디자인하기 — 2쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">5</span>
+        <span class="pstep-name">캐릭터 디자인하기</span>
+        <span class="pstep-badge">2쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="5단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="25"><b>5-1</b> 캐릭터 모습과 특징 만들기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="27" aria-label="6단계 이야기 구조 설계하기 — 3쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">6</span>
+        <span class="pstep-name">이야기 구조 설계하기</span>
+        <span class="pstep-badge">3쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="6단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="27"><b>6-1</b> 동화 줄거리 기획하기</button>
+        <button class="pchip" type="button" data-pv-open="29"><b>6-2</b> 책에 들어갈 에피소드 정하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="30" aria-label="7단계 이야기 세부 제작하기 — 17쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">7</span>
+        <span class="pstep-name">이야기 세부 제작하기</span>
+        <span class="pstep-badge">17쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="7단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="30"><b>7-1</b> 통합 콘티 및 원고 제작하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="47" aria-label="8단계 책으로 완성하기 — 16쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">8</span>
+        <span class="pstep-name">책으로 완성하기</span>
+        <span class="pstep-badge">16쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="8단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="47"><b>8-1</b> 최종 페이지 순서 구성</button>
+        <button class="pchip" type="button" data-pv-open="58"><b>8-2</b> 표지 만들기</button>
+        <button class="pchip" type="button" data-pv-open="61"><b>8-3</b> 출력·제본 준비하기</button>
+      </div>
+    </li>
+    <li class="pstep-item">
+      <button class="pstep" type="button" data-pv-open="63" aria-label="9단계 프로젝트 마무리하기 — 3쪽 상세 보기">
+        <span class="pstep-num" aria-hidden="true">9</span>
+        <span class="pstep-name">프로젝트 마무리하기</span>
+        <span class="pstep-badge">3쪽</span>
+        <span class="pstep-go" aria-hidden="true">상세 보기 ›</span>
+      </button>
+      <div class="pchips" aria-label="9단계 세부 항목">
+        <button class="pchip" type="button" data-pv-open="63"><b>9-1</b> 결과물 정리 및 전시 준비</button>
+        <button class="pchip" type="button" data-pv-open="65"><b>9-2</b> 프로젝트 돌아보기</button>
+      </div>
+    </li>
   </ol>
 
   <h3>사람이 정하고, AI가 거드는 방식</h3>
@@ -1585,7 +1931,7 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     <img src="assets/spread-truck.jpg" alt="트럭이 학교에 도착하는 장면" width="1200" height="847" loading="lazy">
     <img src="assets/spread-sunset.jpg" alt="파스텔 노을이 지는 꽃들판 장면" width="1200" height="847" loading="lazy">
   </div>
-  <p class="card-note">장면별 제작 노트와 원화 갤러리는 다음 단계에서 이 자리에 이어집니다.</p>
+  <p class="card-note">원본 기록 PDF(65쪽)를 쪽마다 이미지로 그대로 옮겨 담았습니다. 단계를 누르면 상세 창이 열립니다.</p>
 </template>
 
 <!-- 07 색칠 -->
@@ -2104,6 +2450,7 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     // 앞 창에서 소책자 크게 보기를 켜 둔 채 다른 창이 열리면 모달을 확실히 닫고 초기화한다
     if (bv && bv.modal) bvClearModal();
     bv = null;
+    if (pv) { pvClearModal(); pv = null; }
     cardBody.innerHTML = '';
     cardBody.appendChild(tpl.content.cloneNode(true));
     if (id === 'booklet') bvInit();
@@ -2152,6 +2499,7 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
   function closeSheet(goHome){
     if (layer.hidden) return;
     if (bv && bv.modal) bvClearModal();
+    if (pv) { pvClearModal(); pv = null; }
     if (bgmResume) {
       bgmResume = false;
       audioEl.play().then(function(){
@@ -2384,6 +2732,337 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     });
   }
 
+  /* ---------------- 02 제작 과정 — 65쪽 상세 보기 모달 ---------------- */
+  var PV_TOTAL = 65;
+  var PV_STAGES = [
+    { no: 1, name: '프로젝트 시작하기', from: 2, to: 3, items: [
+      { code: '1-1', title: '이번 프로젝트 정리하기', from: 2, to: 2 },
+      { code: '1-2', title: '전체 일정 정하기', from: 3, to: 3 }
+    ] },
+    { no: 2, name: '책 전체 기획하기', from: 4, to: 13, items: [
+      { code: '2-1', title: '참고할 책 찾아보기', from: 4, to: 9 },
+      { code: '2-2', title: '책의 구성방식 정하기', from: 10, to: 10 },
+      { code: '2-3', title: '책의 크기와 형태 정하기', from: 11, to: 11 },
+      { code: '2-4', title: '책 전체 분량 정하기', from: 12, to: 13 }
+    ] },
+    { no: 3, name: '세계관과 등장인물 정하기', from: 14, to: 17, items: [
+      { code: '3-1', title: '이 책의 세계 정하기', from: 14, to: 15 },
+      { code: '3-2', title: '등장 캐릭터 정하기', from: 16, to: 17 }
+    ] },
+    { no: 4, name: '그림 방식 정하기', from: 18, to: 24, items: [
+      { code: '4-1', title: '참고할 그림 찾아보기', from: 18, to: 20 },
+      { code: '4-2', title: '우리 책의 그림 느낌 정하기', from: 21, to: 22 },
+      { code: '4-3', title: '그림 만드는 방법 정하기', from: 23, to: 24 }
+    ] },
+    { no: 5, name: '캐릭터 디자인하기', from: 25, to: 26, items: [
+      { code: '5-1', title: '캐릭터 모습과 특징 만들기', from: 25, to: 26 }
+    ] },
+    { no: 6, name: '이야기 구조 설계하기', from: 27, to: 29, items: [
+      { code: '6-1', title: '동화 줄거리 기획하기', from: 27, to: 28 },
+      { code: '6-2', title: '책에 들어갈 에피소드 정하기', from: 29, to: 29 }
+    ] },
+    { no: 7, name: '이야기 세부 제작하기', from: 30, to: 46, items: [
+      { code: '7-1', title: '통합 콘티 및 원고 제작하기', from: 30, to: 46 }
+    ] },
+    { no: 8, name: '책으로 완성하기', from: 47, to: 62, items: [
+      { code: '8-1', title: '최종 페이지 순서 구성', from: 47, to: 57 },
+      { code: '8-2', title: '표지 만들기', from: 58, to: 60 },
+      { code: '8-3', title: '출력·제본 준비하기', from: 61, to: 62 }
+    ] },
+    { no: 9, name: '프로젝트 마무리하기', from: 63, to: 65, items: [
+      { code: '9-1', title: '결과물 정리 및 전시 준비', from: 63, to: 64 },
+      { code: '9-2', title: '프로젝트 돌아보기', from: 65, to: 65 }
+    ] }
+  ];
+  var pv = null, pvSuppressClick = false, pvHideTimer = 0;
+  var pvModal = document.getElementById('pvModal');
+
+  function pvFile(i){
+    var n = i + 1;
+    return 'assets/process/page-' + (n < 10 ? '0' + n : n) + '.jpg';
+  }
+  /* 1-based PDF 쪽 → 단계 인덱스(없으면 -1: 표지/목차) */
+  function pvStageIdxFor(page){
+    if (page <= 1) return -1;
+    for (var i = 0; i < PV_STAGES.length; i++){
+      if (page >= PV_STAGES[i].from && page <= PV_STAGES[i].to) return i;
+    }
+    return PV_STAGES.length - 1;
+  }
+  function pvItemFor(si, page){
+    if (si < 0) return null;
+    var items = PV_STAGES[si].items;
+    for (var i = 0; i < items.length; i++){
+      if (page >= items[i].from && page <= items[i].to) return items[i];
+    }
+    return items[0];
+  }
+
+  /* 모달이 body 직속이라 창을 닫거나 다른 시트로 옮길 때도 확실히 초기화한다 */
+  function pvClearModal(){
+    clearTimeout(pvHideTimer);
+    if (pvModal) {
+      pvModal.hidden = true;
+      pvModal.classList.remove('open', 'zoomed');
+      var sc = pvModal.querySelector('#pvScroll');
+      if (sc) sc.classList.remove('dragging');
+    }
+    body.classList.remove('locked', 'pv-modal-open');
+    if (pv) {
+      pv.zoomed = false;
+      if (pv.zoomBtn) {
+        pv.zoomBtn.setAttribute('aria-pressed', 'false');
+        pv.zoomBtn.textContent = '확대';
+      }
+    }
+  }
+
+  function pvPreload(i){
+    if (!pv || i < 0 || i >= PV_TOTAL) return;
+    var src = pvFile(i);
+    if (pv.cache[src]) return;
+    var im = new Image();
+    im.decoding = 'async';
+    im.src = src;
+    pv.cache[src] = im;
+  }
+
+  function pvPutImage(el, i){
+    if (!el) return;
+    var src = pvFile(i);
+    if (el.getAttribute('src') !== src) el.setAttribute('src', src);
+    el.setAttribute('alt', '《완두콩의 여행》 제작 과정 기록 ' + (i + 1) + '쪽');
+  }
+
+  function pvRender(announce){
+    if (!pv) return;
+    var i = pv.idx, page = i + 1;
+    var si = pvStageIdxFor(page);
+    var stage = si >= 0 ? PV_STAGES[si] : null;
+    var item = pvItemFor(si, page);
+    var stageLabel, itemLabel;
+    if (stage) {
+      stageLabel = (stage.no < 10 ? '0' + stage.no : '' + stage.no) + ' · ' + stage.name;
+      itemLabel = item ? (item.code + ' ' + item.title) : '';
+    } else {
+      stageLabel = '전체 목차';
+      itemLabel = '동화책 개인프로젝트 · 기획자료조사DB';
+    }
+    pv.stageLabel = stageLabel;
+    if (pv.stageTitle) pv.stageTitle.textContent = stageLabel;
+    if (pv.itemTitle) pv.itemTitle.textContent = itemLabel;
+    pvPutImage(pv.img, i);
+    if (pv.loading) {
+      if (pv.img && pv.img.complete && pv.img.naturalWidth) { pv.loading.hidden = true; }
+      else { pv.loading.hidden = false; pv.loading.textContent = '쪽을 불러오는 중…'; }
+    }
+    if (pv.count) pv.count.textContent = stage ? ((page - stage.from + 1) + ' / ' + (stage.to - stage.from + 1)) : '전체 목차';
+    if (pv.pdfPage) pv.pdfPage.textContent = 'PDF p.' + page + ' / ' + PV_TOTAL;
+    if (pv.prevBtn) pv.prevBtn.disabled = (i === 0);
+    if (pv.nextBtn) pv.nextBtn.disabled = (i === PV_TOTAL - 1);
+    if (pv.prevStageBtn) pv.prevStageBtn.disabled = (si <= -1);
+    if (pv.nextStageBtn) pv.nextStageBtn.disabled = (si >= PV_STAGES.length - 1);
+
+    /* 세부 항목이 2개 이상인 단계에서만 빠른 이동 칩을 보여 준다 */
+    if (pv.chipsBar) {
+      var showChips = !!(stage && stage.items.length > 1);
+      pv.chipsBar.hidden = !showChips;
+      if (showChips) {
+        if (pv.chipStage !== si) {
+          pv.chipsBar.innerHTML = '';
+          stage.items.forEach(function(it){
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pv-chip';
+            b.setAttribute('data-pvchip', String(it.from));
+            var code = document.createElement('b');
+            code.textContent = it.code;
+            b.appendChild(code);
+            b.appendChild(document.createTextNode(' ' + it.title));
+            pv.chipsBar.appendChild(b);
+          });
+          pv.chipStage = si;
+        }
+        var chips = pv.chipsBar.querySelectorAll('[data-pvchip]');
+        for (var c = 0; c < chips.length; c++) {
+          var on = !!(item && parseInt(chips[c].getAttribute('data-pvchip'), 10) === item.from);
+          if (on) chips[c].setAttribute('aria-current', 'true');
+          else chips[c].removeAttribute('aria-current');
+          if (on && pv.chipsBar.scrollWidth > pv.chipsBar.clientWidth) {
+            var tr = chips[c].getBoundingClientRect(), cr = pv.chipsBar.getBoundingClientRect();
+            if (tr.left < cr.left) pv.chipsBar.scrollLeft -= (cr.left - tr.left) + 8;
+            else if (tr.right > cr.right) pv.chipsBar.scrollLeft += (tr.right - cr.right) + 8;
+          }
+        }
+      }
+    }
+    pvPreload(i + 1); pvPreload(i - 1);
+    if (announce) live.textContent = '제작 과정 ' + page + '쪽 / ' + PV_TOTAL + '쪽. ' + stageLabel + (itemLabel ? ' — ' + itemLabel : '');
+  }
+
+  function pvGo(i, announce){
+    if (!pv) return;
+    i = Math.max(0, Math.min(PV_TOTAL - 1, i));
+    if (i === pv.idx) return;
+    pv.idx = i;
+    if (pv.zoomed) pvZoom(false);
+    pvRender(announce !== false);
+  }
+  function pvStep(d){ if (pv) pvGo(pv.idx + d); }
+  function pvGoStage(si){
+    if (si < 0) pvGo(0);
+    else if (si < PV_STAGES.length) pvGo(PV_STAGES[si].from - 1);
+  }
+
+  function pvZoom(on){
+    if (!pv || !pvModal) return;
+    pv.zoomed = !!on;
+    pvModal.classList.toggle('zoomed', pv.zoomed);
+    if (pv.zoomBtn) {
+      pv.zoomBtn.setAttribute('aria-pressed', pv.zoomed ? 'true' : 'false');
+      pv.zoomBtn.textContent = pv.zoomed ? '맞춤' : '확대';
+    }
+    if (pv.scroll) { pv.scroll.scrollTop = 0; pv.scroll.scrollLeft = 0; }
+    live.textContent = pv.zoomed ? '쪽을 확대했습니다. 스크롤하거나 드래그해 읽어 보세요.' : '쪽을 화면에 맞췄습니다.';
+  }
+
+  function pvOpenPage(pageNo, trigger){
+    var m = pvModal || (pvModal = document.getElementById('pvModal'));
+    if (!m) return;
+    pageNo = Math.max(1, Math.min(PV_TOTAL, pageNo || 1));
+    clearTimeout(pvHideTimer);
+    pv = {
+      idx: pageNo - 1, zoomed: false, cache: {},
+      img: m.querySelector('#pvImg'),
+      scroll: m.querySelector('#pvScroll'),
+      stageTitle: m.querySelector('#pvStage'),
+      itemTitle: m.querySelector('#pvItem'),
+      chipsBar: m.querySelector('#pvChips'),
+      count: m.querySelector('#pvCount'),
+      pdfPage: m.querySelector('#pvPdfPage'),
+      zoomBtn: m.querySelector('[data-pvzoom]'),
+      loading: m.querySelector('#pvLoading'),
+      prevBtn: m.querySelector('[data-pvprev]'),
+      nextBtn: m.querySelector('[data-pvnext]'),
+      prevStageBtn: m.querySelector('[data-pvstage="-1"]'),
+      nextStageBtn: m.querySelector('[data-pvstage="1"]'),
+      closeBtn: m.querySelector('.pv-close'),
+      trigger: trigger || null,
+      chipStage: -2,
+      stageLabel: ''
+    };
+    m.hidden = false;
+    pvZoom(false);
+    pvRender(true);
+    body.classList.add('locked', 'pv-modal-open');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (pv && !m.hidden) m.classList.add('open'); }); });
+    live.textContent = '제작 과정 상세 보기를 열었습니다. ' + pv.stageLabel + ' ' + (pv.idx + 1) + '쪽 / ' + PV_TOTAL + '쪽';
+    if (pv.closeBtn) pv.closeBtn.focus({ preventScroll: true });
+  }
+
+  function pvCloseBig(){
+    if (!pv || !pvModal || pvModal.hidden) return;
+    var m = pvModal;
+    m.classList.remove('open');
+    pvZoom(false);
+    body.classList.remove('locked', 'pv-modal-open');
+    pvHideTimer = setTimeout(function(){ if (pv && pvModal === m && !m.classList.contains('open')) { m.hidden = true; m.classList.remove('zoomed'); } }, 260);
+    var back = pv.trigger;
+    if (back && back.focus && back.isConnected) back.focus({ preventScroll: true });
+    live.textContent = '제작 과정 상세 보기를 닫았습니다.';
+  }
+
+  function pvBindSwipe(el, cb){
+    if (!el) return;
+    var sx = 0, sy = 0, on = false, moved = false;
+    el.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1 || (pv && pv.zoomed)) { on = false; return; }
+      on = true; moved = false;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener('touchmove', function(e){
+      if (!on || e.touches.length !== 1) return;
+      if (pv && pv.zoomed) { on = false; return; }
+      var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        on = false; moved = true;
+        cb(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    el.addEventListener('touchend', function(){
+      if (moved) { pvSuppressClick = true; setTimeout(function(){ pvSuppressClick = false; }, 380); }
+      on = false; moved = false;
+    }, { passive: true });
+    el.addEventListener('touchcancel', function(){ on = false; moved = false; }, { passive: true });
+  }
+
+  /* 확대 상태에서 마우스로 잡아끌어 스크롤할 수 있게 */
+  function pvBindDrag(el){
+    if (!el) return;
+    var down = false, sx = 0, sy = 0, sl = 0, st = 0, moved = false;
+    el.addEventListener('mousedown', function(e){
+      if (!pv || !pv.zoomed || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.pv-nav')) return;
+      down = true; moved = false; sx = e.clientX; sy = e.clientY; sl = el.scrollLeft; st = el.scrollTop;
+      el.classList.add('dragging');
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function(e){
+      if (!down || !pv || !pv.zoomed) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      el.scrollLeft = sl - dx; el.scrollTop = st - dy;
+    });
+    window.addEventListener('mouseup', function(){
+      if (!down) return;
+      down = false; el.classList.remove('dragging');
+      if (moved) { pvSuppressClick = true; setTimeout(function(){ pvSuppressClick = false; }, 60); }
+      moved = false;
+    });
+  }
+
+  if (pvModal) {
+    pvBindSwipe(pvModal.querySelector('#pvScroll'), function(dir){ if (pv && !pv.zoomed) pvStep(dir); });
+    pvBindDrag(pvModal.querySelector('#pvScroll'));
+    var pvImgEl = pvModal.querySelector('#pvImg');
+    if (pvImgEl) {
+      pvImgEl.addEventListener('load', function(){ if (pv && pv.loading) pv.loading.hidden = true; });
+      pvImgEl.addEventListener('error', function(){ if (pv && pv.loading) { pv.loading.hidden = false; pv.loading.textContent = '쪽 이미지를 불러오지 못했습니다.'; } });
+    }
+    /* 모달은 body 직속이라 창(cardBody) 클릭 대신 여기서 받는다 */
+    pvModal.addEventListener('click', function(e){
+      if (!pv) return;
+      if (pvSuppressClick) { pvSuppressClick = false; return; }
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-pvprev]')) { e.preventDefault(); pvStep(-1); return; }
+      if (t.closest('[data-pvnext]')) { e.preventDefault(); pvStep(1); return; }
+      if (t.closest('[data-pvzoom]')) { e.preventDefault(); pvZoom(!pv.zoomed); return; }
+      if (t.closest('#pvImg')) { e.preventDefault(); pvZoom(!pv.zoomed); return; }
+      var sb = t.closest('[data-pvstage]');
+      if (sb) {
+        e.preventDefault();
+        var d = parseInt(sb.getAttribute('data-pvstage'), 10) || 0;
+        pvGoStage(pvStageIdxFor(pv.idx + 1) + d);
+        return;
+      }
+      var chip = t.closest('[data-pvchip]');
+      if (chip) { e.preventDefault(); pvGo((parseInt(chip.getAttribute('data-pvchip'), 10) || 1) - 1); return; }
+      if (t.closest('[data-pvclose]')) { e.preventDefault(); pvCloseBig(); return; }
+    });
+  }
+
+  /* 제작 과정 창 안의 단계·세부 항목·전체 목차 버튼 → 해당 쪽으로 모달 열기 */
+  cardBody.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var open = t.closest('[data-pv-open]');
+    if (open) {
+      e.preventDefault();
+      pvOpenPage(parseInt(open.getAttribute('data-pv-open'), 10) || 1, open);
+    }
+  });
+
   document.addEventListener('keydown', function(e){
     if (!qrLayer.hidden) {
       if (e.key === 'Escape') { e.preventDefault(); closeQr(); return; }
@@ -2395,6 +3074,25 @@ body.bv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
           if (e.shiftKey && (document.activeElement === qFirst || document.activeElement === qrCard)) { e.preventDefault(); qLast.focus(); }
           else if (!e.shiftKey && document.activeElement === qLast) { e.preventDefault(); qFirst.focus(); }
         }
+      }
+      return;
+    }
+    /* 02 제작 과정 상세 보기 모달이 열려 있으면 키보드는 모달 안에서만 돈다 */
+    if (pv && pvModal && !pvModal.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); pvCloseBig(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pvStep(-1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); pvStep(1); return; }
+      if (e.key === 'Home') { e.preventDefault(); pvGo(0); return; }
+      if (e.key === 'End') { e.preventDefault(); pvGo(PV_TOTAL - 1); return; }
+      if (e.key === 'Tab') {
+        var pf = pvModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        var plist = Array.prototype.filter.call(pf, function(el){ return el.offsetParent !== null; });
+        if (!plist.length) return;
+        var pfirst = plist[0], plast = plist[plist.length - 1];
+        var pinside = pvModal.contains(document.activeElement);
+        if (e.shiftKey && (!pinside || document.activeElement === pfirst)) { e.preventDefault(); plast.focus(); }
+        else if (!e.shiftKey && (!pinside || document.activeElement === plast)) { e.preventDefault(); pfirst.focus(); }
+        return;
       }
       return;
     }
