@@ -67,7 +67,7 @@ woobikong_web/
 │   ├── goods-korotto-cover.jpg / goods-korotto-sunset.jpg   코롯토 2종 원본 JPG (책 앞표지 591×827 · 책 80–81쪽 노을 장면 1654×827)
 │   ├── woobikong-coloring-a4.pdf   (이전 A4 세로 8칸 PDF — 지금 화면에서는 쓰지 않음, 파일만 보관)
 │   ├── yeolilgop-song.mp3     〈열일곱의 노래〉 2분 46초
-│   ├── spread-truck.jpg / spread-sunset.jpg   제작과정 원화 예시
+│   ├── spread-truck.jpg / spread-sunset.jpg   (이전 제작과정 원화 예시 — 지금 화면에서는 쓰지 않음, 파일만 보관)
 │   ├── hyerin-author.png/.webp  작가 이야기 캐릭터 그림 (의자에 앉아 마이크를 든 혜린, 758×726)
 │   ├── hyerin-pea.jpg         (이전 작가 이야기 액자 자리 — 지금 화면에서는 쓰지 않음)
 │   ├── sack-peek.png/.webp    자루에서 빼꼼 내민 완두콩 (QR 단추, 모형 사진에서 오려낸 투명 그림)
@@ -84,7 +84,7 @@ woobikong_web/
 | 완두콩 | 여는 창 | 지금 연결된 것 / 채울 자리 |
 | --- | --- | --- |
 | `01 작가 이야기` | `#author` | 작가 이야기 3문단 + 캐릭터 그림(`hyerin-author`) + 에필로그 인용 |
-| `02 제작 과정` | `#process` | 65쪽 기록 PDF 9단계·20개 항목 — 전체 목차 썸네일 + 단계 카드(쪽수 배지·세부 항목 칩) + 풀스크린 상세 모달(`#pvModal`: 쪽 넘김·확대/맞춤·키보드·스와이프) + 판권지 · 원화 2장 |
+| `02 제작 과정` | `#process` | 65쪽 기록 PDF 9단계·20개 항목 — 전체 목차 썸네일 + 단계 카드(쪽수 배지·세부 항목 칩) + 풀스크린 상세 모달(`#pvModal`: 쪽 넘김·확대/맞춤·키보드·스와이프) + 하단 안내 한 줄 |
 | `03 그림책` | `#book` | Heyzine 플립북 임베드 + `책 크게 보기`(전체 화면) + 새 창 버튼 |
 | `04 소책자 편집본` | `#booklet` | 19쪽 소책자 뷰어 — 이전/다음 · 키보드 ←→ · 좌우 스와이프 · 1~19 점프바 · `크게 보기`(확대 모달) |
 | `05 우비콩` | `#character` | 캐릭터 소개 + 함께 만든 작은 굿즈(키링 2종·코롯토 2종 사진 카드 · 책 쪽수 배지) + 실물 사진 자리 |
@@ -418,6 +418,18 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 
   - 회귀 스모크: 7개 시트(`author`·`process`·`book`·`booklet`·`character`·`music`·`coloring`) 정상 열림, `#pvModal` 열기/닫기·이미지 로드, QR 창 열기/ESC 닫기 정상, 콘솔·페이지 오류 0.
 - 대표 스크린샷: `downloads/woobikong_v17_process_ipad.png`(1366×840), `downloads/woobikong_v17_nums_closeup.png`(1~9 번호 동그라미 6배 확대 크롭)
+
+## 2026-12-20 추가 확인 ⑰ — 02 제작 과정: 판권지 인용구·예시 스프레드 이미지 2장 삭제
+
+- **요구**: 9단계 목록 밑에 붙어 있던 판권지 인용구(`이 책의 그림은 생성형 AI를 활용해 제작되었습니다… — 판권지`)와 그 아래 예시 스프레드 이미지 2장(`spread-truck.jpg`·`spread-sunset.jpg`)이 이 자리에 왜 있는지 불필요하다는 판단 → 둘 다 빼고 9단계에서 깔끔하게 끝나도록.
+- **삭제(`#tpl-process`)**: `<ol class="psteps">…</ol>` 바로 뒤의 `<blockquote>…<cite>— 판권지</cite></blockquote>`와 `<div class="spreads">…spread-truck.jpg…spread-sunset.jpg…</div>`를 템플릿에서 제거(총 9줄). 하단 한 줄 안내 `<p class="card-note">원본 기록 PDF(65쪽)를 쪽마다 이미지로 그대로 옮겨 담았습니다. 단계를 누르면 상세 창이 열립니다.</p>`는 그대로 유지.
+- **보존**: 자산 파일 `assets/spread-truck.jpg`·`assets/spread-sunset.jpg`는 삭제하지 않고 `assets/`에 그대로 보관(라이브 200 확인). `.spreads`·`blockquote` CSS 규칙과 다른 섹션·모달(`#pvModal`, `#bvModal`, QR 창 등)은 손대지 않음.
+- **검증(Chromium 헤드리스 `1366×840`·`1366×1024`·`390×844`, 각 23/23 통과, 라이브 `?v=18#process`)**:
+  - `#tpl-process` 원문·렌더 카드 모두 `판권지`·`생성형 AI`·`이야기 구성 및 그림의 선택`·`.spreads`·`blockquote`·`img[src*="spread-"]` **0건**.
+  - 9단계(번호 1~9)·전체 목차 썸네일·세부 항목 칩 20개·`card-note` 그대로. 9단계 카드와 `card-note` 사이 간격 **21.84px**(`card-note` margin-top), 스크롤 끝에서 `card-note`가 잘림 없이 카드 안에 들어오며 카드 하단 여백까지 깔끔하게 이어짐.
+  - 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · 4xx/5xx 0 · 가로 넘침 0.
+  - 회귀 스모크: 7개 시트(`author`·`process`·`book`·`booklet`·`character`·`music`·`coloring`) 정상 열림, `#pvModal` 열기/이미지 로드/ESC 닫기, QR 창 열기/ESC 닫기 정상.
+- 대표 스크린샷: `downloads/woobikong_v18_process_bottom_ipad.png`(1366×840, `02 제작 과정` 하단부)
 
 ## 다음에 할 일
 
