@@ -58,10 +58,10 @@ woobikong_web/
 │   ├── book-cover.jpg         실제 책 앞표지 300dpi 원본(1000px로 축소)
 │   ├── green-pea.png/.webp    소책자 표지의 초록 완두콩
 │   ├── woobikong.png/.webp    확정 갸우뚱 우비콩
-│   ├── coloring-preview.jpg   색칠 도안 미리보기
+│   ├── coloring-preview.jpg   (이전 A4 세로 8칸 미리보기 — 지금 화면에서는 쓰지 않음)
 │   ├── coloring-tilted-line.jpg / coloring-front-line.jpg   우비콩 흑백 선화 도안 2종 (원본 JPG 그대로)
 │   ├── coloring-tilted-raincoat.jpg / coloring-front-raincoat.jpg   우비 색칠하기 도안 2종 (원본 JPG 그대로)
-│   ├── woobikong-coloring-a4.pdf   색칠 도안 인쇄용 (다운로드 버튼)
+│   ├── woobikong-coloring-a4.pdf   (이전 A4 세로 8칸 PDF — 지금 화면에서는 쓰지 않음, 파일만 보관)
 │   ├── yeolilgop-song.mp3     〈열일곱의 노래〉 2분 46초
 │   ├── spread-truck.jpg / spread-sunset.jpg   제작과정 원화 예시
 │   ├── hyerin-author.png/.webp  작가 이야기 캐릭터 그림 (의자에 앉아 마이크를 든 혜린, 758×726)
@@ -85,7 +85,7 @@ woobikong_web/
 | `04 소책자 편집본` | `#booklet` | 초록 콩 표지 미리보기 · 편집본 PDF는 `준비 중` 자리 |
 | `05 우비콩` | `#character` | 캐릭터 소개 + 굿즈 3종 목록 |
 | `06 음악·영상` | `#music` | `assets/yeolilgop-song.mp3` 실제 재생 + 가사. 영상은 자리만 |
-| `07 색칠하기` | `#coloring` | 우비콩 도안 4종 2×2 그리드(`coloring-tilted-line`·`coloring-front-line`·`coloring-tilted-raincoat`·`coloring-front-raincoat`, 각 다운로드) + `assets/woobikong-coloring-a4.pdf` 실제 다운로드 |
+| `07 색칠하기` | `#coloring` | 우비 소개 문구 + 우비콩 도안 4종 2×2 그리드(`coloring-tilted-line`·`coloring-front-line`·`coloring-tilted-raincoat`·`coloring-front-raincoat`, 각 다운로드). A4 세로 8칸 PDF 섹션은 화면에서 제거(자산 파일은 `assets/`에 보관) |
 
 - 일곱 알의 순서는 `01 작가 이야기 → 02 제작 과정 → 03 그림책 → 04 소책자 편집본 → 05 우비콩 → 06 음악·영상 → 07 색칠하기` 이고,
   북두칠성은 손잡이 `01-02-03`에서 국자 그릇 `04-05-06-07`로 이어진 뒤 `07-04` 선이 그릇을 닫습니다
@@ -316,6 +316,13 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 - **캐릭터 그림 설명**: `alt="의자에 앉아 마이크를 든 혜린 캐릭터 그림"` → `"의자에 앉아 마이크를 든 혜린(정은서) 캐릭터 그림"`.
 - 그 밖의 `혜린` 표기(`<title>`·`og:title`, 머리글 인사, 판권지·제작 과정, 음악 크레딧, 소책자 메타)는 그대로 두었습니다.
 - 대표 스크린샷: `downloads/woobikong_v10_author_title.png`
+
+## 2026-12-20 추가 확인 ⑩ — 07 색칠하기 A4 세로 8칸 섹션 제거 · 우비 소개 문구
+
+- **`#tpl-coloring` 안내 문구 교체**: `<p class="lead">`를 `비슷해 보이는 완두콩에게 우비는 저마다 다른 개성과 생각을 자유롭게 담아 입히는 옷이에요. 원하는 색과 무늬로 나만의 우비를 꾸며 보세요.`로 바꿈(근거: `#tpl-character` 우비콩 소개의 “저마다 다른 개성과 생각”·“서로 다른 색의 우비도 자유롭게 입힐 수 있었습니다” 문단).
+- **A4 8칸 섹션 제거**: `<h3>인쇄용 도안 · A4 세로 8칸</h3>`, `img.preview`(`assets/coloring-preview.jpg`), `.actions`(`assets/woobikong-coloring-a4.pdf` 버튼), 안내 `card-note`를 템플릿에서 삭제해 화면에 보이지 않게 함. 자산 파일 두 개는 `assets/`에 그대로 보관.
+- **유지**: 제목(`07 · 색칠 체험` / `나만의 우비콩 꾸미기`), 2×2 도안 4종 그리드와 개별 `다운로드` 버튼, 그 밖의 모든 섹션(01~06, 별자리, QR 창 v4, 크레딧, `혜린(정은서)`).
+- 대표 스크린샷: `downloads/woobikong_v11_coloring_ipad13.png`, `downloads/woobikong_v11_coloring_phone.png`
 
 ## 다음에 할 일
 
