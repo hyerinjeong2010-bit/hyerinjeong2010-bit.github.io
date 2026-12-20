@@ -67,6 +67,7 @@ woobikong_web/
 │   ├── goods-korotto-cover.jpg / goods-korotto-sunset.jpg   코롯토 2종 원본 JPG (책 앞표지 591×827 · 책 80–81쪽 노을 장면 1654×827)
 │   ├── woobikong-coloring-a4.pdf   (이전 A4 세로 8칸 PDF — 지금 화면에서는 쓰지 않음, 파일만 보관)
 │   ├── yeolilgop-song.mp3     〈열일곱의 노래〉 2분 46초
+│   ├── video-thumb.jpg       유튜브 〈완두콩의 여행 — 혜린 · 애니메이션〉 16:9 썸네일 (1280×720)
 │   ├── spread-truck.jpg / spread-sunset.jpg   (이전 제작과정 원화 예시 — 지금 화면에서는 쓰지 않음, 파일만 보관)
 │   ├── hyerin-author.png/.webp  작가 이야기 캐릭터 그림 (의자에 앉아 마이크를 든 혜린, 758×726)
 │   ├── hyerin-pea.jpg         (이전 작가 이야기 액자 자리 — 지금 화면에서는 쓰지 않음)
@@ -83,12 +84,12 @@ woobikong_web/
 
 | 완두콩 | 여는 창 | 지금 연결된 것 / 채울 자리 |
 | --- | --- | --- |
-| `01 작가 이야기` | `#author` | 작가 이야기 3문단 + 캐릭터 그림(`hyerin-author`) + 에필로그 인용 |
+| `01 작가 이야기` | `#author` | 작가 인터뷰 Q1~Q5(질문·답변 원문) + 캐릭터 그림(`hyerin-author`) + 에필로그 인용 — 질문·답변은 `Gowun Batang` 로컬 서브셋(오프라인 재생) |
 | `02 제작 과정` | `#process` | 65쪽 기록 PDF 9단계·20개 항목 — 전체 목차 썸네일 + 단계 카드(쪽수 배지·세부 항목 칩) + 풀스크린 상세 모달(`#pvModal`: 쪽 넘김·확대/맞춤·키보드·스와이프) + 하단 안내 한 줄 |
 | `03 그림책` | `#book` | Heyzine 플립북 임베드 + `책 크게 보기`(전체 화면) + 새 창 버튼 |
 | `04 소책자 편집본` | `#booklet` | 19쪽 소책자 뷰어 — 이전/다음 · 키보드 ←→ · 좌우 스와이프 · 1~19 점프바 · `크게 보기`(확대 모달) |
 | `05 우비콩` | `#character` | 캐릭터 소개 + 함께 만든 작은 굿즈(키링 2종·코롯토 2종 사진 카드 · 책 쪽수 배지) + 실물 사진 자리 |
-| `06 음악·영상` | `#music` | `assets/yeolilgop-song.mp3` 실제 재생 + 가사. 영상은 자리만 |
+| `06 음악·영상` | `#music` | `assets/yeolilgop-song.mp3` 실제 재생 + 가사 + 유튜브 영상 카드(클릭-재생 썸네일 `assets/video-thumb.jpg` → `youtube-nocookie.com/embed/HeGwjCTyeus?autoplay=1&rel=0`, `유튜브에서 보기 ↗` → `https://youtu.be/HeGwjCTyeus`) |
 | `07 색칠하기` | `#coloring` | 우비 소개 문구 + 우비콩 도안 4종 2×2 그리드(`coloring-tilted-line`·`coloring-front-line`·`coloring-tilted-raincoat`·`coloring-front-raincoat`, 각 다운로드). A4 세로 8칸 PDF 섹션은 화면에서 제거(자산 파일은 `assets/`에 보관) |
 
 - 일곱 알의 순서는 `01 작가 이야기 → 02 제작 과정 → 03 그림책 → 04 소책자 편집본 → 05 우비콩 → 06 음악·영상 → 07 색칠하기` 이고,
@@ -431,9 +432,21 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
   - 회귀 스모크: 7개 시트(`author`·`process`·`book`·`booklet`·`character`·`music`·`coloring`) 정상 열림, `#pvModal` 열기/이미지 로드/ESC 닫기, QR 창 열기/ESC 닫기 정상.
 - 대표 스크린샷: `downloads/woobikong_v18_process_bottom_ipad.png`(1366×840, `02 제작 과정` 하단부)
 
+## 2026-12-21 추가 확인 ⑱ — 01 작가 이야기 Q1~Q5 인터뷰 · 06 음악·영상 유튜브 연결
+
+- **`01 작가 이야기`(`#tpl-author`)**: 기존 `.author > div` 일반 소개 3문단을 **인터뷰 Q1~Q5**(질문·답변 원문 그대로, 한 글자도 수정·윤문·추가 없음)로 교체. 상단 eyebrow `01 · 작가 이야기`·제목 `혜린(정은서)`·meta `2026 오디세이학교 · 글·그림 기획·편집`·캐릭터 그림(`hyerin-author.webp`/`png`)·하단 에필로그 `blockquote`는 그대로.
+  - 전용 클래스(`.author--qa` · `.author-qa` · `.author-qa-item` · `.author-qa-q` · `.author-qa-badge` · `.author-qa-qt` · `.author-qa-a`)로만 스코프 — 다른 메뉴·CSS 규칙은 손대지 않음.
+  - 질문은 진한 톤(`#3B3125`) `Gowun Batang` 700(폰 16px / 1366 18.3px), 답변은 여유로운 행간(`line-height 2.05`) 400(폰 15px / 1366 16.7px). Q 라벨은 세이지 계열 얇은 원형 배지(`Q1.`~`Q5.`), 항목 사이 골드 헤어라인.
+  - `Gowun Batang`(SIL OFL 1.1, © The Gowun Batang Project Authors)은 인터뷰 글자 191자만 서브셋(woff2 약 54KB → CSS data URI 2개)으로 index.html 안에 넣어 외부 요청·오프라인 미니앱에서도 같은 글씨로 보임. 파일 수는 늘지 않음.
+  - 961px 이상(와이드·태블릿 가로)에서는 캐릭터 그림 `.ph`가 `position:sticky`로 왼쪽에 머물러 Q&A를 읽는 동안 그림이 함께 보임. 560px 이하(휴대폰)에서는 1열(그림 172px 중앙 → Q&A 전체 폭)이고 sticky 해제.
+- **`06 음악·영상`(`#tpl-music`, 해시 `#music`)**: 하단 안내문 `원화를 이어 붙인 영상은 이 자리에 연결됩니다…`를 유튜브 카드로 교체. 기존 〈열일곱의 노래〉 제목·lead·`audio` 플레이어·`WORDS/MUSIC` meta·`가사`(`lyrics`)는 그대로 보존.
+  - `<h3>영상</h3>` + `.video-card`(전용 클래스 `.video-frame` · `.video-play` · `.video-play-ring` · `.video-cap` · `.video-name` · `.video-link`).
+  - 16:9 썸네일 `assets/video-thumb.jpg`(=`downloads/woobikong_youtube_thumbnail_1280x720.jpg` 복사, 정은서 없음 `혜린 · 애니메이션`) + 중앙 재생 버튼. 썸네일 어디를 눌러도(`[data-video-play]` 전체 영역 버튼) 그 자리에서 `<iframe src="https://www.youtube-nocookie.com/embed/HeGwjCTyeus?autoplay=1&rel=0">` 로드(자동 로드 없음 — 오프라인·모바일·속도 고려). 하단 `완두콩의 여행 — 혜린 · 애니메이션` 표기 + `유튜브에서 보기 ↗`(`target="_blank" rel="noopener"`, `https://youtu.be/HeGwjCTyeus`).
+- **검증(Chromium 헤드리스, `1366×840`·`1366×1024`·`390×844`, 로컬·라이브)**: 작가 인터뷰 Q1~Q5 질문·답변 DOM 원문 일치, 배지·질문·답변·헤어라인·sticky 확인, 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · 가로 넘침 0. 음악·영상 시트: 썸네일 로드(1280×720)·`data-video-id="HeGwjCTyeus"`·외부 링크 href/target/rel·클릭 시 iframe src·버튼 제거 확인, 기존 audio/lyrics 보존, 콘솔 오류 0 · 가로 넘침 0. 회귀 스모크 7개 시트 정상 열림, QR 창 정상.
+- 대표 스크린샷: `downloads/woobikong_v19_author_ipad.png`(1366×840), `downloads/woobikong_v19_author_phone.png`(390×844), `downloads/woobikong_v19_media_ipad.png`(1366×840), `downloads/woobikong_v19_media_phone.png`(390×844)
+
 ## 다음에 할 일
 
-- 원화 이어 붙인 영상 연결 (`tpl-music`)
 - 굿즈 실물 사진 (`tpl-character` 의 점선 자리 `.goods-photo-slot`)
 
 ## 로컬에서 보기
