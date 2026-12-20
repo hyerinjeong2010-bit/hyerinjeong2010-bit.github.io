@@ -59,6 +59,8 @@ woobikong_web/
 │   ├── green-pea.png/.webp    소책자 표지의 초록 완두콩
 │   ├── woobikong.png/.webp    확정 갸우뚱 우비콩
 │   ├── coloring-preview.jpg   색칠 도안 미리보기
+│   ├── coloring-tilted-line.jpg / coloring-front-line.jpg   우비콩 흑백 선화 도안 2종 (원본 JPG 그대로)
+│   ├── coloring-tilted-raincoat.jpg / coloring-front-raincoat.jpg   우비 색칠하기 도안 2종 (원본 JPG 그대로)
 │   ├── woobikong-coloring-a4.pdf   색칠 도안 인쇄용 (다운로드 버튼)
 │   ├── yeolilgop-song.mp3     〈열일곱의 노래〉 2분 46초
 │   ├── spread-truck.jpg / spread-sunset.jpg   제작과정 원화 예시
@@ -83,7 +85,7 @@ woobikong_web/
 | `04 소책자 편집본` | `#booklet` | 초록 콩 표지 미리보기 · 편집본 PDF는 `준비 중` 자리 |
 | `05 우비콩` | `#character` | 캐릭터 소개 + 굿즈 3종 목록 |
 | `06 음악·영상` | `#music` | `assets/yeolilgop-song.mp3` 실제 재생 + 가사. 영상은 자리만 |
-| `07 색칠하기` | `#coloring` | `assets/woobikong-coloring-a4.pdf` 실제 다운로드 |
+| `07 색칠하기` | `#coloring` | 우비콩 도안 4종 2×2 그리드(`coloring-tilted-line`·`coloring-front-line`·`coloring-tilted-raincoat`·`coloring-front-raincoat`, 각 다운로드) + `assets/woobikong-coloring-a4.pdf` 실제 다운로드 |
 
 - 일곱 알의 순서는 `01 작가 이야기 → 02 제작 과정 → 03 그림책 → 04 소책자 편집본 → 05 우비콩 → 06 음악·영상 → 07 색칠하기` 이고,
   북두칠성은 손잡이 `01-02-03`에서 국자 그릇 `04-05-06-07`로 이어진 뒤 `07-04` 선이 그릇을 닫습니다
