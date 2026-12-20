@@ -765,10 +765,55 @@ blockquote cite{display:block;margin-top:.6em;font-family:var(--sans);font-style
 .character{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:clamp(16px,3vw,30px);align-items:center;margin-top:1.2em}
 .character img{width:100%;display:block}
 .character h4{margin:0 0 .5em;font-family:var(--serif);font-size:19px;font-weight:400;color:#6E5A31;letter-spacing:.08em}
-.goods{list-style:none;margin:.6em 0 0;padding:0}
-.goods li{display:flex;justify-content:space-between;gap:1em;padding:.7em .1em;border-bottom:1px solid rgba(169,132,63,.12);font-size:13px}
-.goods b{font-weight:600;color:#504636}
-.goods span{color:var(--ink-faint);font-size:11.5px;letter-spacing:.06em;text-align:right}
+/* 05 우비콩 — 함께 만든 작은 굿즈 (키링 2종 · 코롯토 2종) */
+.goods-sec{margin-top:2.4em;padding-top:1.7em;border-top:1px solid rgba(169,132,63,.22)}
+.goods-sec h3{margin:0 0 .7em}
+.goods-lead{margin:0 0 1.1em}
+.goods-sub{
+  margin:1.45em 0 .85em;font-family:var(--sans);font-weight:700;
+  font-size:clamp(10.5px,.95vw,11.5px);letter-spacing:.2em;color:#8A6A2C;
+  display:flex;align-items:center;gap:.75em;
+}
+.goods-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(169,132,63,.2),rgba(169,132,63,0))}
+.goods-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,20px)}
+.goods-card{
+  margin:0;display:flex;flex-direction:column;align-items:stretch;
+  background:#fff;border:1px solid rgba(176,145,78,.38);border-radius:16px;
+  padding:clamp(8px,1.2vw,12px) clamp(8px,1.2vw,12px) clamp(12px,1.6vw,16px);
+  box-shadow:0 16px 30px -22px rgba(110,88,54,.55), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.goods-shot{position:relative;width:100%;background:#fff;border-radius:10px;overflow:hidden}
+.goods-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.goods-shot.r-pea{aspect-ratio:1312/1199}
+.goods-shot.r-woobi{aspect-ratio:1293/1217}
+.goods-shot.r-cover{aspect-ratio:591/827}
+.goods-shot.r-sunset{aspect-ratio:1654/827}
+.goods-card figcaption{display:flex;flex-direction:column;align-items:center;gap:.35em;margin-top:.9em;text-align:center}
+.goods-kind{font-family:var(--sans);font-style:normal;font-weight:700;font-size:clamp(10px,.9vw,11px);letter-spacing:.16em;color:#8A6A2C;line-height:1.3}
+.goods-name{font-family:var(--serif);font-weight:400;font-size:clamp(15px,1.35vw,17px);letter-spacing:.04em;color:#54452F;line-height:1.35;word-break:keep-all}
+.goods-subname{font-family:var(--serif);font-style:normal;font-size:clamp(11.5px,1vw,12.5px);letter-spacing:.08em;color:#7A6640;line-height:1.5;word-break:keep-all}
+.goods-sec .goods-desc{margin:.2em 0 0;font-size:clamp(11.5px,1vw,12.5px);line-height:1.8;color:#6A5E4A;word-break:keep-all}
+.goods-sec .goods-spec{margin:.1em 0 0;font-size:clamp(10.5px,.9vw,11.5px);letter-spacing:.04em;line-height:1.7;color:#7E6A3E;word-break:keep-all}
+.page-badge{
+  display:inline-flex;align-items:center;align-self:center;padding:.4em .95em;border-radius:99px;
+  background:rgba(240,203,117,.24);border:1px solid rgba(169,132,63,.42);
+  font-family:var(--sans);font-size:clamp(11px,.95vw,12.5px);font-weight:700;letter-spacing:.05em;
+  color:#6B4F1D;line-height:1.3;white-space:nowrap;
+}
+.korotto-list{display:flex;flex-direction:column;gap:clamp(10px,2vw,20px)}
+.korotto-cover .k-body{
+  display:grid;grid-template-columns:minmax(0,clamp(160px,32%,240px)) 1fr;
+  gap:clamp(16px,3vw,34px);align-items:center;
+  padding:clamp(2px,.6vw,8px) clamp(6px,1.6vw,18px) clamp(2px,.6vw,8px) clamp(2px,.6vw,8px);
+}
+.korotto-cover figcaption{align-items:flex-start;text-align:left;margin-top:0;gap:.5em}
+.korotto-cover .page-badge{align-self:flex-start}
+.korotto-cover .goods-name{font-size:clamp(18px,1.9vw,23px)}
+.goods-photo-slot{
+  margin-top:1.25em;padding:.95em 1em;border:1px dashed rgba(169,132,63,.32);
+  border-radius:12px;background:rgba(255,255,255,.34);text-align:center;
+}
+.goods-sec .goods-photo-slot p{margin:0;font-size:11.5px;letter-spacing:.04em;color:var(--ink-faint);line-height:1.7}
 
 audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
 .lyrics{
@@ -903,6 +948,11 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
   .color-grid{gap:10px}
   .color-shot{max-height:none}
   .color-dl{padding:.6em .5em;font-size:12px;letter-spacing:.04em}
+  .goods-grid{gap:10px}
+  .korotto-cover .k-body{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;padding:2px 2px 0}
+  .korotto-cover figcaption{align-items:center;text-align:center}
+  .korotto-cover .page-badge{align-self:center}
+  .korotto-cover .goods-shot{width:min(230px,68%)}
 }
 
 @media (max-width:340px){
@@ -993,7 +1043,15 @@ html.is-fs body.opened .plant{
   .split h4{font-size:12px}
   .split li{font-size:14px}
   .spec li{font-size:14.5px}
-  .goods li{font-size:14.5px}
+  /* 굿즈 카드 */
+  .goods-sub{font-size:12px}
+  .goods-kind{font-size:11.5px}
+  .goods-name{font-size:19px}
+  .korotto-cover .goods-name{font-size:25px}
+  .goods-subname{font-size:14px}
+  .page-badge{font-size:13.5px}
+  .goods-sec .goods-desc{font-size:14px}
+  .goods-sec .goods-spec{font-size:12.5px}
   .lyrics{font-size:14.5px}
   .btn{font-size:14px}
   .flip{width:min(100%,440px);height:clamp(380px,58vh,600px)}
@@ -1384,13 +1442,72 @@ html.is-fs body.opened .plant{
   <p>초록색은 새싹과 성장, 그리고 희망을 떠올리게 하는 색. 사람의 모습이 아닌 콩이기에 모자도, 목도리도, 서로 다른 색의 우비도 자유롭게 입힐 수 있었습니다.</p>
   <p>서로 다른 이유로 오디세이에 모인 우리의 모습이, 밭에 남아 있던 완두콩들과 닮아 있다고 생각했습니다.</p>
 
-  <h3>굿즈</h3>
-  <ul class="goods">
-    <li><b>갸우뚱 우비콩 키링</b><span>아크릴 · 약 46×53mm</span></li>
-    <li><b>반달눈 콩 키링</b><span>아크릴 · 약 28×32mm</span></li>
-    <li><b>아크릴 코롯토 2종</b><span>책 표지 · 노을 장면</span></li>
-  </ul>
-  <p class="card-note">굿즈 상세 사진과 제작기는 다음 단계에서 이 자리에 이어집니다.</p>
+  <div class="goods-sec">
+    <h3>함께 만든 작은 굿즈</h3>
+    <p class="goods-lead">《완두콩의 여행》의 캐릭터와 장면을 담아 만든 아크릴 굿즈입니다.</p>
+
+    <h4 class="goods-sub">키링 2종</h4>
+    <div class="goods-grid">
+      <figure class="goods-card">
+        <div class="goods-shot r-pea">
+          <img src="assets/goods-keyring-pea.jpg" alt="활짝 웃으며 두 볼을 감싸 쥔 반달눈 기본콩 아크릴 키링" width="1312" height="1199" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="goods-kind">아크릴 키링</span>
+          <span class="goods-name">반달눈 기본콩</span>
+          <p class="goods-desc">활짝 웃으며 두 볼을 감싸 쥔 미니 아크릴 키링</p>
+          <p class="goods-spec">50개 제작</p>
+        </figcaption>
+      </figure>
+      <figure class="goods-card">
+        <div class="goods-shot r-woobi">
+          <img src="assets/goods-keyring-woobikong.jpg" alt="노란 우비를 입고 고개를 갸우뚱하며 인사하는 우비콩 아크릴 키링" width="1293" height="1217" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="goods-kind">아크릴 키링</span>
+          <span class="goods-name">갸우뚱 우비콩</span>
+          <p class="goods-desc">노란 우비를 입고 고개를 갸우뚱하며 인사하는 아크릴 키링</p>
+          <p class="goods-spec">금색 D링·초록 네잎클로버 참</p>
+          <p class="goods-spec">20개 제작</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h4 class="goods-sub">코롯토 2종</h4>
+    <div class="korotto-list">
+      <figure class="goods-card korotto-cover">
+        <div class="k-body">
+          <div class="goods-shot r-cover">
+            <img src="assets/goods-korotto-cover.jpg" alt="《완두콩의 여행》 책 앞표지 아크릴 코롯토" width="591" height="827" loading="lazy">
+          </div>
+          <figcaption>
+            <span class="page-badge">책 앞표지 · 1쪽</span>
+            <span class="goods-kind">아크릴 코롯토</span>
+            <span class="goods-name">책 표지</span>
+            <p class="goods-desc">8T 투명 아크릴 자립 스탠드 · 세로 60mm</p>
+          </figcaption>
+        </div>
+      </figure>
+      <figure class="goods-card korotto-sunset">
+        <div class="goods-shot r-sunset">
+          <img src="assets/goods-korotto-sunset.jpg" alt="노을을 바라보는 열세 알의 우비콩들 아크릴 코롯토" width="1654" height="827" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="page-badge">책 80–81쪽</span>
+          <span class="goods-kind">아크릴 코롯토</span>
+          <span class="goods-name">노을 속 우비콩들</span>
+          <span class="goods-subname">반짝였던 우리의 열일곱</span>
+          <p class="goods-desc">노을을 바라보는 열세 알 가운데 혼자 뒤돌아 마음을 전하는 장면</p>
+          <p class="goods-spec">8T 투명 아크릴 자립 스탠드 · 가로 100mm</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- 실물 사진 자리 -->
+    <div class="goods-photo-slot">
+      <p>실물 사진은 도착하면 이곳에 추가됩니다.</p>
+    </div>
+  </div>
 </template>
 
 <!-- 06 노래 -->

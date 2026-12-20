@@ -61,6 +61,8 @@ woobikong_web/
 │   ├── coloring-preview.jpg   (이전 A4 세로 8칸 미리보기 — 지금 화면에서는 쓰지 않음)
 │   ├── coloring-tilted-line.jpg / coloring-front-line.jpg   우비콩 흑백 선화 도안 2종 (원본 JPG 그대로)
 │   ├── coloring-tilted-raincoat.jpg / coloring-front-raincoat.jpg   우비 색칠하기 도안 2종 (원본 JPG 그대로)
+│   ├── goods-keyring-pea.jpg / goods-keyring-woobikong.jpg   키링 2종 원본 JPG (반달눈 기본콩 1312×1199 · 갸우뚱 우비콩 1293×1217)
+│   ├── goods-korotto-cover.jpg / goods-korotto-sunset.jpg   코롯토 2종 원본 JPG (책 앞표지 591×827 · 책 80–81쪽 노을 장면 1654×827)
 │   ├── woobikong-coloring-a4.pdf   (이전 A4 세로 8칸 PDF — 지금 화면에서는 쓰지 않음, 파일만 보관)
 │   ├── yeolilgop-song.mp3     〈열일곱의 노래〉 2분 46초
 │   ├── spread-truck.jpg / spread-sunset.jpg   제작과정 원화 예시
@@ -83,7 +85,7 @@ woobikong_web/
 | `02 제작 과정` | `#process` | 기획 노트 9단계 · 사람/AI 분담 · 판권지 문장 · 원화 2장 |
 | `03 그림책` | `#book` | Heyzine 플립북 임베드 + `책 크게 보기`(전체 화면) + 새 창 버튼 |
 | `04 소책자 편집본` | `#booklet` | 초록 콩 표지 미리보기 · 편집본 PDF는 `준비 중` 자리 |
-| `05 우비콩` | `#character` | 캐릭터 소개 + 굿즈 3종 목록 |
+| `05 우비콩` | `#character` | 캐릭터 소개 + 함께 만든 작은 굿즈(키링 2종·코롯토 2종 사진 카드 · 책 쪽수 배지) + 실물 사진 자리 |
 | `06 음악·영상` | `#music` | `assets/yeolilgop-song.mp3` 실제 재생 + 가사. 영상은 자리만 |
 | `07 색칠하기` | `#coloring` | 우비 소개 문구 + 우비콩 도안 4종 2×2 그리드(`coloring-tilted-line`·`coloring-front-line`·`coloring-tilted-raincoat`·`coloring-front-raincoat`, 각 다운로드). A4 세로 8칸 PDF 섹션은 화면에서 제거(자산 파일은 `assets/`에 보관) |
 
@@ -324,11 +326,25 @@ open('assets/qr-site.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" v
 - **유지**: 제목(`07 · 색칠 체험` / `나만의 우비콩 꾸미기`), 2×2 도안 4종 그리드와 개별 `다운로드` 버튼, 그 밖의 모든 섹션(01~06, 별자리, QR 창 v4, 크레딧, `혜린(정은서)`).
 - 대표 스크린샷: `downloads/woobikong_v11_coloring_ipad13.png`, `downloads/woobikong_v11_coloring_phone.png`
 
+## 2026-12-20 추가 확인 ⑪ — 05 우비콩 함께 만든 작은 굿즈 (키링 2종 · 코롯토 2종)
+
+- **`#tpl-character`**: 상단 캐릭터 소개(`같아 보이지만, 모두 다르게` + `woobikong.png` + 3문단)는 그대로 두고, 그 아래 기존 `굿즈` 목록(`ul.goods`)·안내 `card-note`를 새 굿즈 섹션(`.goods-sec`)으로 교체.
+- **원본 이미지 4장 그대로**(리사이즈·재압축 없음, `attachments/2026-12-20/` 원본과 SHA-256 일치):
+  - `assets/goods-keyring-pea.jpg` (1312×1199) — 반달눈 기본콩, `활짝 웃으며 두 볼을 감싸 쥔 미니 아크릴 키링` · `50개 제작`
+  - `assets/goods-keyring-woobikong.jpg` (1293×1217) — 갸우뚱 우비콩, `노란 우비를 입고 고개를 갸우뚱하며 인사하는 아크릴 키링` · `금색 D링·초록 네잎클로버 참` · `20개 제작`
+  - `assets/goods-korotto-cover.jpg` (591×827) — 책 표지, 배지 `책 앞표지 · 1쪽`, `8T 투명 아크릴 자립 스탠드 · 세로 60mm`
+  - `assets/goods-korotto-sunset.jpg` (1654×827) — 노을 속 우비콩들, 배지 `책 80–81쪽` + `반짝였던 우리의 열일곱`, `노을을 바라보는 열세 알 가운데 혼자 뒤돌아 마음을 전하는 장면` · `8T 투명 아크릴 자립 스탠드 · 가로 100mm`
+- **디자인**: 위쪽 `1px solid rgba(169,132,63,.22)` 구분선 → `<h3>함께 만든 작은 굿즈</h3>` → `<h4 class="goods-sub">키링 2종</h4>` 2열 카드(`.goods-grid`) → `<h4 class="goods-sub">코롯토 2종</h4>` 1열 스택(`.korotto-list`) → 점선 플레이스홀더 `.goods-photo-slot`(`실물 사진은 도착하면 이곳에 추가됩니다.`, HTML 주석 `<!-- 실물 사진 자리 -->`). 07 색칠하기 카드와 같은 흰 바탕·얇은 골드 테두리·둥근 모서리 16px·그림자. 모든 사진 상자 `.goods-shot` 은 원본 비율과 같은 `aspect-ratio`(1312/1199 · 1293/1217 · 591/827 · 1654/827) + `object-fit:contain`.
+- **코롯토 배치**: 표지(세로)는 왼쪽 그림 + 오른쪽 글(배지·종류·이름·설명)의 2단 카드(핸드폰 560px 이하에서는 1단 가운데 정렬, 그림 너비 `min(230px,68%)`), 노을(가로)은 1열 와이드 카드로 파노라마를 카드 너비 그대로(1366 748×374 · 1180 658×329 · 390 330×165) 보여 주어 작아 보이지 않게 함.
+- **작은 글씨 색**: 종류 라벨 `#8A6A2C`(흰 바탕 대비 5.0:1), 제작 수·규격 `#7E6A3E`(5.2:1), 설명 `#6A5E4A`(6.3:1), 배지 글자 `#6B4F1D` on `rgba(240,203,117,.24)`(6.7:1).
+- **검증(Chromium 헤드리스)**: 1366×1024 · 820×1180 · 1180×820 · 390×844 모두 — 4장 로드·원본 해상도(1312×1199 / 1293×1217 / 591×827 / 1654×827), `object-fit:contain`, 상자 비율=원본 비율(오차 <1%), 상자=그림 영역(잘림 0), 카드 밖 넘침 0, 글자 넘침 0, 가로 스크롤 0, 콘솔 오류 0 · 실패 요청 0. 상단 소개 3문단·`woobikong.png` 그대로.
+- 대표 스크린샷: `downloads/woobikong_v12_goods_ipad13.png`, `downloads/woobikong_v12_goods_phone.png`
+
 ## 다음에 할 일
 
 - 소책자 편집본 PDF 연결 (`tpl-booklet` 의 `준비 중` 버튼)
 - 원화 이어 붙인 영상 연결 (`tpl-music`)
-- 굿즈 상세 사진·제작기 (`tpl-character`), 장면별 제작 노트·원화 갤러리 (`tpl-process`)
+- 굿즈 실물 사진 (`tpl-character` 의 점선 자리 `.goods-photo-slot`), 장면별 제작 노트·원화 갤러리 (`tpl-process`)
 
 ## 로컬에서 보기
 
