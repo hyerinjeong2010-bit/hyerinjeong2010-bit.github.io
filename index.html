@@ -700,17 +700,13 @@ body.opened .layer{padding-top:calc(var(--head-bottom) + clamp(10px,2vh,20px))}
   height:clamp(340px,60vh,548px);
 }
 .flip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-/* 레티나(2배) 화면에서 뷰어가 책을 절반 크기로 그리는 문제 보정 */
-.flip.hidpi iframe{
-  inset:auto;left:0;top:0;width:200%;height:200%;
-  transform:scale(.5);transform-origin:0 0;
-}
+/* 레티나 보정(.hidpi: iframe 200% + scale .5)은 쓰지 않는다 — Heyzine 이 iframe 의 실제 크기를
+   보고 기기 배율대로 캔버스를 그리므로, 2배로 키우면 책이 오히려 절반 크기로 보인다 (아이패드 캡처로 확인) */
 .flip.big{
   position:fixed;inset:0;z-index:65;margin:0;width:100%;height:100%;
   max-width:none;border-radius:0;border:0;
 }
 .flip.big iframe{width:100%;height:100%}
-.flip.big.hidpi iframe{width:200%;height:200%}
 .flip .flip-close{
   position:absolute;right:14px;top:14px;z-index:3;
   width:44px;height:44px;border-radius:50%;border:1px solid rgba(169,132,63,.3);
@@ -1221,6 +1217,40 @@ html.is-fs body.opened .plant{
   .color-name b{font-size:17px}
   .color-name i{font-size:12px}
   .color-dl{font-size:14px;min-height:44px}
+}
+
+/* ---------------- 03 그림책 — 가로 두 쪽 크기 확대 · 멘트 하단 ---------------- */
+/* 머리글(03 · 그림책 / 제목 / 메타)을 슬림한 한 줄로 묶어 세로 공간을 아낀다 */
+.book-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .85em;margin:0 56px .7em 0}
+.book-head .eyebrow{margin:0;font-size:11px;letter-spacing:.28em}
+.book-head h2{margin:0;font-size:clamp(22px,2.25vw,31px);line-height:1.25;letter-spacing:.01em}
+.book-head .meta{margin:0;font-size:12px;letter-spacing:.08em}
+.card--book .flip{margin:.35em auto .7em}
+/* 책 크게 보기 — 전체 화면(위 .card--book .flip 폭·높이 규칙을 덮어쓴다)
+   큰 책 동안에는 머리글·우상단 도구를 가려 책이 화면을 다 쓰고, 닫기 단추를 누를 수 있게 한다 */
+.card--book .flip.big{margin:0;width:100%;height:100%;max-width:none;border-radius:0}
+body.flip-big .head,body.flip-big .topctl{opacity:0;pointer-events:none}
+.card--book .actions{margin:0 0 .75em}
+.card--book .lead{margin:0 0 .75em}
+.card--book .card-note{margin:.35em 0 0;padding-top:.75em}
+@media (min-width:760px){
+  /* 좌우 24px 여백만 남기고 넓게 — 닫기 단추·로고는 머리글 위에 따로 떠 있다 */
+  body.sheet-book .layer{padding:14px 24px 16px;padding-top:calc(var(--head-bottom) + 8px)}
+  html.is-fs body.sheet-book .layer{padding-left:24px}
+  body.sheet-book .card--book{
+    width:min(1160px, calc(100vw - 48px));
+    padding:14px 24px 12px;
+  }
+  /* Heyzine 은 iframe 높이에서 위아래 여백을 뺀 만큼 책을 그린다 — 남은 화면 높이를 모두 책에 준다.
+     840px(사파리 주소창 포함)에서는 헤더·플립북·액션·멘트·각주까지 스크롤 없이 들어간다 */
+  .card--book .flip{
+    width:min(100%, 1060px);
+    height:clamp(240px, calc(100dvh - var(--head-bottom) - 240px), 580px);
+    margin:.35em auto .65em;
+  }
+}
+@media (max-width:560px){
+  .card--book .flip{width:100%}
 }
 
 /* ---------------- 04 소책자 편집본 — 19쪽 넘김 뷰어 ---------------- */
@@ -1862,10 +1892,11 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
 
 <!-- 03 그림책 -->
 <template id="tpl-book">
-  <p class="eyebrow">03 · 그림책</p>
-  <h2 id="card-title">완두콩의 여행</h2>
-  <p class="meta">B5 세로 · 86쪽 · 글·기획·편집 혜린 · 그림 생성형 AI 활용</p>
-  <p class="lead">남겨진 완두콩 열네 알이 할머니의 바구니에 모여, 창고에서 닷새를 보내는 이야기. 2026년 오디세이학교에서 함께한 1년을 담았습니다.</p>
+  <div class="book-head">
+    <p class="eyebrow">03 · 그림책</p>
+    <h2 id="card-title">완두콩의 여행</h2>
+    <p class="meta">B5 세로 · 86쪽 · 글·기획·편집 혜린 · 그림 생성형 AI 활용</p>
+  </div>
   <div class="flip" id="flip">
     <div class="loading"><span>책장을 펴는 중</span></div>
     <button class="flip-close" type="button" aria-label="크게 보기 닫기" data-flipclose>
@@ -1877,6 +1908,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     <button class="btn" type="button" data-flipbig>책 크게 보기</button>
     <a class="btn primary" href="https://heyzine.com/flip-book/3b5a1354a0.html" target="_blank" rel="noopener">플립북 새 창에서 열기 ↗</a>
   </div>
+  <p class="lead">남겨진 완두콩 열네 알이 할머니의 바구니에 모여, 창고에서 닷새를 보내는 이야기. 2026년 오디세이학교에서 함께한 1년을 담았습니다.</p>
   <p class="card-note">화면이 비어 있으면 위 버튼으로 열어 주세요. 플립북 안에서 넘기거나, 오른쪽 위 아이콘으로 전체 화면에 띄울 수 있습니다.</p>
 </template>
 
@@ -2598,6 +2630,8 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     if (!opened) openConstellation(true);
     currentSheet = id;
     body.classList.toggle('sheet-booklet', id === 'booklet');
+    body.classList.toggle('sheet-book', id === 'book');
+    card.classList.toggle('card--book', id === 'book');
     clearTimeout(hideTimer);
     lastFocus = document.activeElement;
     // 앞 창에서 소책자 크게 보기를 켜 둔 채 다른 창이 열리면 모달을 확실히 닫고 초기화한다
@@ -2622,7 +2656,9 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
 
     var flip = cardBody.querySelector('#flip');
     if (flip) {
-      if (window.devicePixelRatio >= 1.5) flip.classList.add('hidpi');
+      /* Heyzine 뷰어는 iframe 의 실제 크기와 기기 배율(dpr)을 스스로 읽어 캔버스를 그린다.
+         iframe 을 2배로 키워 0.5로 줄이던 보정(.hidpi)은 레티나에서 책을 오히려 절반 크기로
+         보이게 해서(실제 아이패드 캡처 확인) 쓰지 않는다. */
       var frame = flip.querySelector('iframe');
       var loading = flip.querySelector('.loading');
       if (frame) {
@@ -2663,7 +2699,9 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     var a = cardBody.querySelector('audio');
     if (a) { try { a.pause(); } catch(e){} }
     layer.classList.remove('open');
-    body.classList.remove('sheet-open', 'sheet-booklet');
+    body.classList.remove('sheet-open', 'sheet-booklet', 'sheet-book');
+    body.classList.remove('locked', 'flip-big');
+    card.classList.remove('card--book');
     currentSheet = null;
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     hideTimer = setTimeout(function(){
@@ -2681,11 +2719,11 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
   layer.addEventListener('click', function(e){
     var big = cardBody.querySelector('#flip');
     if (e.target.closest('[data-flipbig]') && big) {
-      e.preventDefault(); big.classList.add('big'); document.body.classList.add('locked');
+      e.preventDefault(); big.classList.add('big'); document.body.classList.add('locked', 'flip-big');
       return;
     }
     if (e.target.closest('[data-flipclose]') && big) {
-      e.preventDefault(); big.classList.remove('big'); document.body.classList.remove('locked');
+      e.preventDefault(); big.classList.remove('big'); document.body.classList.remove('locked', 'flip-big');
       return;
     }
     if (e.target.closest('[data-close]')) { e.preventDefault(); closeSheet(false); }
@@ -3253,7 +3291,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
       e.preventDefault();
       if (bv && bv.modal && !bv.modal.hidden) { bvCloseBig(); return; }
       var bigFl = cardBody.querySelector('#flip.big');
-      if (bigFl) { bigFl.classList.remove('big'); document.body.classList.remove('locked'); return; }
+      if (bigFl) { bigFl.classList.remove('big'); document.body.classList.remove('locked', 'flip-big'); return; }
       closeSheet(false); return;
     }
     if (currentSheet === 'booklet' && bv && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End')) {
