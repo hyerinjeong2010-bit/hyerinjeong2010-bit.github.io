@@ -607,6 +607,51 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
 }
 .node--main:hover .lbl{color:#2F2310}
 
+/* ---------------- 국자 그릇 안쪽 — 'Our' 노래 링크 별 (은은한 이스터에그) ----------------
+   04·05·06·07 네 콩이 이루는 빈 사각형 한가운데에 놓이고(자리는 JS placeOurStar 가 계산),
+   콩깍지가 펼쳐졌을 때만 .dipper 와 함께 나타난다. 티 나지 않게 낮은 불투명도로 숨 쉬듯 반짝인다. */
+.our-star{
+  position:absolute;left:0;top:0;z-index:1;
+  width:44px;height:44px;margin:0;padding:0;
+  display:grid;place-items:center;
+  transform:translate(-50%,-50%);
+  border-radius:50%;text-decoration:none;color:#B08A48;
+  opacity:0;transition:opacity 1.1s ease 1.05s;
+  -webkit-tap-highlight-color:transparent;
+}
+body.opened .our-star{opacity:1}
+body:not(.opened) .our-star{pointer-events:none}
+.our-star .os-ico{
+  width:clamp(27px,2.3vw,34px);height:auto;display:block;overflow:visible;
+  filter:drop-shadow(0 0 3px rgba(240,203,117,.55)) drop-shadow(0 1px 1px rgba(150,116,52,.28));
+  opacity:.46;
+  animation:ourBreathe 7.4s ease-in-out infinite;animation-delay:-2.2s;
+  transition:opacity .35s ease,transform .45s var(--ease-pop),filter .35s ease;
+  will-change:opacity,transform;
+}
+@keyframes ourBreathe{
+  0%,100%{opacity:.4;transform:scale(.96) rotate(-4deg)}
+  50%{opacity:.56;transform:scale(1.04) rotate(3deg)}
+}
+.our-star:hover .os-ico,.our-star:focus-visible .os-ico{
+  animation:none;opacity:1;transform:scale(1.1) rotate(4deg);
+  filter:drop-shadow(0 0 6px rgba(244,206,120,.92)) drop-shadow(0 1px 1px rgba(150,116,52,.36));
+}
+.our-star:focus{outline:none}
+.our-star:focus-visible{outline:2px dashed rgba(169,132,63,.65);outline-offset:1px}
+.our-star .os-tip{
+  position:absolute;left:50%;bottom:calc(100% - 5px);
+  transform:translate(-50%,4px);
+  font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:#8A6A32;white-space:nowrap;
+  text-shadow:0 0 4px rgba(250,242,225,1),0 0 9px rgba(250,242,225,.95);
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .35s var(--ease);
+}
+.our-star:hover .os-tip,.our-star:focus-visible .os-tip{opacity:.92;transform:translate(-50%,0)}
+@media (hover:none){ .our-star .os-tip{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .our-star .os-ico{animation:none!important;opacity:.5;transform:none}
+}
+
 /* ---------------- 오버레이 ---------------- */
 .layer{
   position:fixed;inset:0;z-index:40;
@@ -1782,6 +1827,21 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
       </span>
       <span class="lbl"><i>07</i>색칠하기</span>
     </button>
+
+    <!-- 국자 그릇 안쪽 빈 자리 — 'Our' 노래 링크 (새 창에서 열림) -->
+    <a class="our-star" id="ourStar" href="https://hyerinjeong2010-bit.github.io/our-music/" target="_blank" rel="noopener" aria-label="Our 노래 듣기 (새 창에서 열림)">
+      <svg class="os-ico" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="ourStarGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF4D2"/><stop offset=".48" stop-color="#E9C46D"/><stop offset="1" stop-color="#B98F41"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#ourStarGrad)" d="M15.6 6.4c.85 8.5 2.85 11.2 10.1 12.5-7.25 1-9.25 3.7-10.1 12.1-.85-8.4-2.85-11.1-10.1-12.1 7.25-1.3 9.25-4 10.1-12.5Z"/>
+        <path fill="none" stroke="url(#ourStarGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M28.6 20.2V8.4c2.4.3 4.2 1.7 5 4.1"/>
+        <ellipse cx="26.7" cy="21.2" rx="3" ry="2.3" transform="rotate(-24 26.7 21.2)" fill="url(#ourStarGrad)"/>
+      </svg>
+      <span class="os-tip" aria-hidden="true">Our ♪</span>
+    </a>
   </div>
 </main>
 
@@ -2428,6 +2488,25 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     });
   }
 
+  /* ---------------- 'Our' 노래 링크 별 — 국자 그릇(04·05·06·07) 한가운데 ----------------
+     네 콩의 --x/--y(실제 계산된 px, guardHeader 가 내린 값 포함)의 한가운데에 놓는다.
+     화면 폭·세로/가로마다 콩 자리가 달라도 늘 빈 공간 한가운데를 따라간다 */
+  var ourStar = document.getElementById('ourStar');
+  function placeOurStar(){
+    if (!ourStar) return;
+    var idx = [3, 4, 5, 6], sx = 0, sy = 0, n = 0;
+    idx.forEach(function(i){
+      var el = nodes[i]; if (!el) return;
+      var cs = getComputedStyle(el);
+      var l = parseFloat(cs.left), t = parseFloat(cs.top);
+      if (isNaN(l) || isNaN(t)) return;
+      sx += l; sy += t; n++;
+    });
+    if (!n) return;
+    ourStar.style.left = (sx / n).toFixed(1) + 'px';
+    ourStar.style.top = (sy / n).toFixed(1) + 'px';
+  }
+
   function buildLines(){
     if (!lineSegs.length) {
       var rect = dipper.getBoundingClientRect();
@@ -2519,6 +2598,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
       }
     });
     updateLinesGeometry();
+    placeOurStar();
   }
 
   var opened = false;
@@ -2586,6 +2666,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     podBtn.setAttribute('aria-hidden', 'true');
     podBtn.tabIndex = -1;
     buildLines();
+    placeOurStar();
     flyOut();
     showLines();
     trackLines();
@@ -3519,6 +3600,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
   });
 
   buildLines();
+  placeOurStar();
   buildDust();
   updateFullBtn();
   var first = sheetFromHash();
