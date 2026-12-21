@@ -565,6 +565,48 @@ body.opened .dipper{opacity:1;pointer-events:auto;transform:none;visibility:visi
 .node.landed .lbl{opacity:1;transform:none}
 .node:hover .lbl{color:#3D3020}
 
+/* 03 그림책 — 일곱 알의 주인공. 다른 콩보다 살짝 크게(약 1.2배),
+   따뜻한 아이보리·소프트골드 후광이 한 겹 더 넓게 숨 쉬고,
+   라벨은 진한 잉크빛과 얇은 금빛 실선으로 조용히 또렷하게 */
+.node.node--main{width:clamp(55px,9.6%,96px);z-index:2}
+.node--main .pwrap::before{
+  content:"";position:absolute;left:50%;top:50%;width:216%;height:216%;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:-2;
+  background:radial-gradient(closest-side,rgba(255,242,208,.8) 0%,rgba(248,216,138,.48) 32%,rgba(240,203,117,.19) 57%,rgba(240,203,117,0) 76%);
+  opacity:.5;animation:mainHalo 8.8s ease-in-out infinite;animation-delay:var(--halo,-1.1s);
+  will-change:opacity,transform;
+}
+.node--main .pea::after{
+  width:174%;height:174%;margin:-87% 0 0 -87%;
+  background:radial-gradient(closest-side,rgba(255,240,199,.88) 0%,rgba(247,209,124,.52) 38%,rgba(240,203,117,.19) 62%,rgba(240,203,117,0) 78%);
+  animation-duration:6.8s;
+}
+@keyframes mainHalo{
+  0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(.92)}
+  46%{opacity:.84;transform:translate(-50%,-50%) scale(1.06)}
+  72%{opacity:.56;transform:translate(-50%,-50%) scale(.97)}
+}
+.node--main .pea{
+  filter:drop-shadow(0 5px 6px rgba(106,80,34,.26)) drop-shadow(0 0 7px rgba(244,206,120,.3));
+}
+.node--main:hover .pea,
+.node--main:focus-visible .pea{
+  filter:drop-shadow(0 8px 11px rgba(106,80,34,.33)) drop-shadow(0 0 11px rgba(244,206,120,.46)) brightness(1.05);
+}
+.node--main .sp{filter:drop-shadow(0 0 3.5px rgba(246,206,110,.85)) drop-shadow(0 1px 1px rgba(160,124,52,.24))}
+.node--main .sp.s1{width:42%}
+.node--main .lbl{
+  color:#3A2C17;font-weight:700;letter-spacing:.055em;
+  text-shadow:0 0 3px rgba(250,242,225,1),0 0 7px rgba(250,242,225,.95),0 0 12px rgba(255,244,214,.72);
+}
+.node--main .lbl i{color:#8A5F1E;font-weight:700;letter-spacing:.1em}
+.node--main .lbl::after{
+  content:"";display:block;height:1px;width:80%;margin:.42em auto 0;
+  background:linear-gradient(90deg,rgba(169,132,63,0),rgba(190,146,63,.78) 22%,rgba(232,189,98,.92) 50%,rgba(190,146,63,.78) 78%,rgba(169,132,63,0));
+  opacity:.72;
+}
+.node--main:hover .lbl{color:#2F2310}
+
 /* ---------------- 오버레이 ---------------- */
 .layer{
   position:fixed;inset:0;z-index:40;
@@ -1018,7 +1060,9 @@ audio{width:100%;margin:1.4em 0 .8em;height:44px;filter:saturate(.92)}
   .hint{bottom:calc(22px + env(safe-area-inset-bottom));font-size:13px;line-height:1.6}
   .hint .dot{margin:0 .6em .2em}
   .node{width:clamp(48px,15%,60px)}
+  .node.node--main{width:clamp(53px,16.5%,66px)}
   .node .lbl{font-size:10.5px;margin-top:5px}
+  .node--main .lbl{font-size:11px}
   .node[data-sheet="author"]{--x:10%;--y:5%}
   .node[data-sheet="process"]{--x:26%;--y:14%}
   .node[data-sheet="book"]{--x:45%;--y:24%}
@@ -1134,6 +1178,7 @@ html.is-fs body.opened .plant{
   }
   body.opened .brand{width:var(--bw)}
   .node{width:clamp(80px,9.4%,110px)}
+  .node.node--main{width:clamp(96px,11.28%,132px)}
   .node .lbl{font-size:clamp(12.5px,1.08vw,14.5px)}
   /* 이야기 창 */
   .card{width:min(880px,100%)}
@@ -1545,8 +1590,8 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.14s!important}
   .dust{display:none}
-  .art .leaf,.art .base.closed,.node .pea,.node .psh,.node .sp{animation:none!important}
-  .node .sp,.node .pea::after{opacity:0!important}
+  .art .leaf,.art .base.closed,.node .pea,.node .psh,.node .sp,.node--main .pwrap::before{animation:none!important}
+  .node .sp,.node .pea::after,.node--main .pwrap::before{opacity:0!important}
   .dipper .lines path.flow{animation:none!important}
   body.opened .plant{transition:none}
   .sack img{animation:none!important}
@@ -1643,7 +1688,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
       <span class="lbl"><i>02</i>제작 과정</span>
     </button>
 
-    <button class="node" type="button" data-sheet="book" style="--bob:-.2s;--tw:-.3s;--halo:-1.1s"
+    <button class="node node--main" type="button" data-sheet="book" style="--bob:-.2s;--tw:-.3s;--halo:-1.1s"
             aria-haspopup="dialog" aria-label="03 그림책 — 《완두콩의 여행》 플립북 보기">
       <span class="pwrap">
         <span class="psh" aria-hidden="true"></span>
@@ -2170,7 +2215,7 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
 수만 번의 계절 지나 어른들이 된다 해도
 함께 보던 푸른 하늘 영원히 우릴 기억할 거야</span>
 
-기억해, 반짝였던 우리의 열일곱.</div>
+기억해, 반짝였던 열일곱의 우리를.</div>
   <h3>영상</h3>
   <figure class="video-card">
     <div class="video-frame" data-video-id="HeGwjCTyeus">
