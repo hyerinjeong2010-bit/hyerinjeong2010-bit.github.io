@@ -97,10 +97,16 @@ woobikong_web/
   (`SEGMENTS = [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]`).
 - 주소 뒤에 `#author` `#process` `#book` `#booklet` `#character` `#music` `#coloring` 을 붙이면 그 창이 바로 열립니다 (전시장 QR에 사용 가능).
 - 북두칠성 국자 그릇(`04 소책자 편집본`·`05 우비콩`·`06 음악·영상`·`07 색칠하기`) 한가운데의 작은 골드 별+음표(`#ourStar`, `.our-star`)는
-  `Our` 노래 페이지(`https://hyerinjeong2010-bit.github.io/our-music/`)로 **새 창**에서 열리는 은은한 링크입니다.
+  `Our` 노래 페이지(`https://hyerinjeong2010-bit.github.io/our-music/`)를 **화면 안 모달**(`#ourModal`, `.om-modal`)로 여는 은은한 링크입니다.
   콩깍지가 펼쳐졌을 때만 보이고(`body.opened`), 자리는 JS `placeOurStar()` 가 네 콩의 한가운데로 계산합니다.
   평소에는 낮은 불투명도(.4~.56)로 숨 쉬듯 반짝이고, 마우스 오버·포커스에 밝아지며 작은 `Our ♪` 툴팁이 떠오릅니다.
   콩·라벨·별자리 선과 겹치지 않으며, 7개 콩 노드·연결선·`03 그림책` 강조·QR 자루는 그대로입니다.
+  별을 누르면 새 창 대신 따뜻한 크림빛 풀스크린 모달(`body.our-modal-open`, `z-index:98`, `height:100dvh`)이 열리고,
+  상단 바에 `♪ Our`·`새 창 ↗`·`×` 닫기(44×44) 가 있습니다. 중앙 카드(`border-radius:22px`)는 `width:min(460px,92vw)`·
+  높이 최대 720px(작은 화면은 화면 높이에 맞춤)이고 iframe `src` 는 열 때만 넣습니다. 배경(scrim) 클릭·`×`·`Escape` 로 닫히며
+  닫으면 `iframe.src` 를 `about:blank` 로 비워 음악을 즉시 멈추고 포커스가 `#ourStar` 로 돌아옵니다.
+  `href`·`target="_blank"`·`rel="noopener"` 는 그대로라 우클릭·수식 키 클릭은 새 창으로 열리고, 모달의 `새 창 ↗` 도 같은 주소입니다.
+  열려 있는 동안 배경 음악(`yeolilgop-song.mp3`)은 잠시 멈추고 닫으면 이어서 재생합니다.
 - `03 그림책` 의 `책 크게 보기` 를 누르면 플립북이 화면 전체로 커집니다(ESC 또는 오른쪽 위 ×로 닫기 — 큰 책 동안에는
   머리글·우상단 도구를 숨겨 `body.flip-big`). Heyzine 뷰어는 iframe 의 실제 크기와 기기 배율(dpr)을 스스로 읽어
   캔버스를 그리므로, iframe 을 2배로 키워 0.5로 줄이는 `.hidpi` 보정은 쓰지 않습니다(쓰면 레티나에서 책이 절반 크기로 보임).

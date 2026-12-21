@@ -652,6 +652,68 @@ body:not(.opened) .our-star{pointer-events:none}
   .our-star .os-ico{animation:none!important;opacity:.5;transform:none}
 }
 
+/* ---------------- 'Our' 노래 별 — 화면 안 모달 (body 직속 풀스크린) ----------------
+   콩깍지가 펼쳐진 첫 화면의 별(#ourStar)을 누르면 새 창 대신 이 레이어 안 iframe 으로
+   our-music 페이지를 띄운다. iframe src 는 열 때만 넣고 닫을 때 about:blank 로 비워 음악을 정지한다. */
+.om-modal{
+  position:fixed;inset:0;z-index:98;
+  width:100%;height:100vh;height:100dvh;max-height:100dvh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:max(12px,env(safe-area-inset-top)) clamp(10px,3vw,24px) max(14px,env(safe-area-inset-bottom));
+  background:radial-gradient(120% 92% at 50% 6%,rgba(254,250,241,.95) 0%,rgba(250,242,225,.95) 56%,rgba(238,225,198,.965) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.04);backdrop-filter:blur(16px) saturate(1.04);
+  opacity:0;transition:opacity .26s ease;
+}
+.om-modal[hidden]{display:none}
+.om-modal.open{opacity:1}
+/* 모달이 열린 동안 뒤쪽 스크롤·머리글·하단 자루 버튼을 막는다 */
+body.our-modal-open{overflow:hidden}
+body.our-modal-open .head,
+body.our-modal-open .topctl,
+body.our-modal-open .sack,
+body.our-modal-open .hint,
+body.our-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
+.om-shell{
+  width:min(460px,92vw);max-width:100%;height:100%;max-height:774px;min-height:0;
+  display:flex;flex-direction:column;
+}
+.om-top{flex:none;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 0 10px 4px}
+.om-title{font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:#7A6640;line-height:1;white-space:nowrap}
+.om-new{
+  margin-left:auto;flex:none;min-height:44px;display:inline-flex;align-items:center;gap:.25em;
+  padding:0 12px;border-radius:99px;border:1px solid rgba(169,132,63,.24);background:rgba(255,253,247,.72);
+  font-size:12px;letter-spacing:.05em;color:#7A5E22;text-decoration:none;white-space:nowrap;
+  transition:background .2s ease,color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.om-new:hover{background:#fffdf7;color:#54452F}
+.om-new:focus-visible,.om-close:focus-visible{outline:2px dashed rgba(169,132,63,.75);outline-offset:2px}
+.om-close{
+  flex:none;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(169,132,63,.28);background:rgba(255,253,247,.95);
+  color:#7A6A52;display:grid;place-items:center;cursor:pointer;
+  transition:background .2s ease,transform .3s var(--ease-pop),color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.om-close:hover{background:#fff;color:#5B4A33;transform:rotate(90deg)}
+.om-close svg{width:16px;height:16px;display:block}
+.om-card{
+  flex:1 1 auto;min-height:0;width:100%;display:flex;overflow:hidden;
+  background:#fff;border:1px solid rgba(169,132,63,.24);border-radius:22px;
+  box-shadow:0 30px 70px -32px rgba(70,54,30,.58),0 2px 0 rgba(255,255,255,.75);
+  opacity:0;transform:translateY(10px) scale(.985);
+  transition:opacity .28s ease,transform .34s var(--ease-pop);
+}
+.om-modal.open .om-card{opacity:1;transform:none}
+.om-frame{display:block;width:100%;height:100%;border:0;border-radius:inherit;background:#fff}
+@media (max-width:380px){
+  .om-title{font-size:14px;letter-spacing:.13em}
+  .om-new{padding:0 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .om-modal,.om-card,.om-close{transition:none}
+}
+
 /* ---------------- 오버레이 ---------------- */
 .layer{
   position:fixed;inset:0;z-index:40;
@@ -1828,8 +1890,8 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
       <span class="lbl"><i>07</i>색칠하기</span>
     </button>
 
-    <!-- 국자 그릇 안쪽 빈 자리 — 'Our' 노래 링크 (새 창에서 열림) -->
-    <a class="our-star" id="ourStar" href="https://hyerinjeong2010-bit.github.io/our-music/" target="_blank" rel="noopener" aria-label="Our 노래 듣기 (새 창에서 열림)">
+    <!-- 국자 그릇 안쪽 빈 자리 — 'Our' 노래 링크 (누르면 화면 안 모달 · 우클릭/폴백은 새 창) -->
+    <a class="our-star" id="ourStar" href="https://hyerinjeong2010-bit.github.io/our-music/" target="_blank" rel="noopener" aria-label="Our 노래 듣기 (화면 안에서 열림)">
       <svg class="os-ico" viewBox="0 0 40 40" aria-hidden="true">
         <defs>
           <linearGradient id="ourStarGrad" x1="0" y1="0" x2="1" y2="1">
@@ -1933,6 +1995,23 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
       <button class="pv-stagebtn" type="button" data-pvstage="-1">‹ 이전 단계</button>
       <button class="pv-stagebtn" type="button" data-pvstage="1">다음 단계 ›</button>
     </span>
+  </div>
+</div>
+
+<!-- 'Our' 노래 — 화면 안 모달 (body 직속: 카드 안 transform/overflow에 갇히지 않도록)
+     iframe src 는 열 때 JS로 넣고, 닫으면 about:blank 로 비워 음악을 멈춘다 -->
+<div class="om-modal" id="ourModal" role="dialog" aria-modal="true" aria-label="Our 노래 듣기" hidden>
+  <div class="om-shell">
+    <div class="om-top">
+      <span class="om-title" id="omTitle">♪ Our</span>
+      <a class="om-new" id="ourNewLink" href="https://hyerinjeong2010-bit.github.io/our-music/" target="_blank" rel="noopener" aria-label="Our 노래 새 창에서 열기">새 창 ↗</a>
+      <button class="om-close" type="button" aria-label="Our 노래 닫기" data-ourclose>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="om-card" id="ourCard">
+      <iframe class="om-frame" id="ourFrame" title="Our — 혜린 · 노래 듣기" allow="autoplay; encrypted-media"></iframe>
+    </div>
   </div>
 </div>
 
@@ -3334,6 +3413,84 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
     }
   });
 
+  /* ---------------- 'Our' 노래 별 — 화면 안 모달 ----------------
+     첫 화면의 별(#ourStar)을 누르면 새 창 대신 화면 안 모달(#ourModal)의 iframe 으로
+     our-music 페이지를 띄운다. iframe src 는 열 때만 넣고, 닫을 때 about:blank 로 비워
+     재생 중이던 음악을 바로 멈춘다. 우클릭·수식 키 클릭은 링크 기본 동작(새 창) 그대로 둔다. */
+  var OUR_URL = 'https://hyerinjeong2010-bit.github.io/our-music/';
+  var ourModal = document.getElementById('ourModal');
+  var ourFrame = document.getElementById('ourFrame');
+  var ourHideTimer = 0, ourBgmResume = false;
+
+  function ourOpen(){
+    if (!ourModal) return;
+    if (!ourModal.hidden && ourModal.classList.contains('open')) return;
+    clearTimeout(ourHideTimer);
+    ourModal.hidden = false;
+    if (ourFrame && ourFrame.getAttribute('src') !== OUR_URL) ourFrame.setAttribute('src', OUR_URL);
+    body.classList.add('locked', 'our-modal-open');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (ourModal && !ourModal.hidden) ourModal.classList.add('open'); }); });
+    /* 같은 노래가 겹치지 않게 배경 음악은 잠시 멈춘다 (06 창과 같은 방식) */
+    if (audioEl && !audioEl.paused) {
+      ourBgmResume = true;
+      audioEl.pause();
+      bgmBtn.setAttribute('aria-pressed', 'false');
+      bgmBtn.setAttribute('aria-label', '배경 음악 켜기');
+    }
+    live.textContent = 'Our 노래를 화면 안에서 열었습니다.';
+    var c = ourModal.querySelector('.om-close');
+    if (c) c.focus({ preventScroll: true });
+  }
+
+  function ourClose(refocus){
+    if (!ourModal || ourModal.hidden) return;
+    var m = ourModal;
+    m.classList.remove('open');
+    body.classList.remove('locked', 'our-modal-open');
+    /* 닫을 때 iframe 을 비워 음악을 바로 정지한다 */
+    if (ourFrame) ourFrame.setAttribute('src', 'about:blank');
+    ourHideTimer = setTimeout(function(){ if (ourModal === m && !m.classList.contains('open')) m.hidden = true; }, 260);
+    if (ourBgmResume) {
+      ourBgmResume = false;
+      audioEl.play().then(function(){
+        bgmBtn.setAttribute('aria-pressed', 'true');
+        bgmBtn.setAttribute('aria-label', '배경 음악 끄기');
+      }).catch(function(){});
+    }
+    if (refocus !== false && ourStar) ourStar.focus({ preventScroll: true });
+    live.textContent = 'Our 노래를 닫았습니다.';
+  }
+
+  if (ourStar) {
+    ourStar.addEventListener('click', function(e){
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      ourOpen();
+    });
+  }
+
+  if (ourModal) {
+    ourModal.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-ourclose]')) { e.preventDefault(); ourClose(); return; }
+      if (t.closest('#ourNewLink')) { ourClose(false); return; }
+      if (t.closest('.om-card') || t.closest('.om-top')) return;
+      ourClose();
+    });
+  }
+
+  /* our-music 은 같은 출처(hyerinjeong2010-bit.github.io)라 iframe 안에서 누른 Escape 도 받아 닫는다 */
+  if (ourFrame) ourFrame.addEventListener('load', function(){
+    try {
+      var doc = ourFrame.contentDocument;
+      if (!doc || !doc.location || doc.location.href === 'about:blank') return;
+      ourFrame.contentWindow.addEventListener('keydown', function(ev){
+        if (ev.key === 'Escape') { ev.preventDefault(); ourClose(); }
+      });
+    } catch (err) {}
+  });
+
   document.addEventListener('keydown', function(e){
     if (!qrLayer.hidden) {
       if (e.key === 'Escape') { e.preventDefault(); closeQr(); return; }
@@ -3345,6 +3502,21 @@ body.pv-modal-open .credit{opacity:0;pointer-events:none;visibility:hidden}
           if (e.shiftKey && (document.activeElement === qFirst || document.activeElement === qrCard)) { e.preventDefault(); qLast.focus(); }
           else if (!e.shiftKey && document.activeElement === qLast) { e.preventDefault(); qFirst.focus(); }
         }
+      }
+      return;
+    }
+    /* 'Our' 노래 모달이 열려 있으면 키보드는 모달 안에서만 돈다 */
+    if (ourModal && !ourModal.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); ourClose(); return; }
+      if (e.key === 'Tab') {
+        var of = ourModal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])');
+        var olist = Array.prototype.filter.call(of, function(el){ return el.offsetParent !== null; });
+        if (!olist.length) return;
+        var ofirst = olist[0], olast = olist[olist.length - 1];
+        var oinside = ourModal.contains(document.activeElement);
+        if (e.shiftKey && (!oinside || document.activeElement === ofirst)) { e.preventDefault(); olast.focus(); }
+        else if (!e.shiftKey && (!oinside || document.activeElement === olast)) { e.preventDefault(); ofirst.focus(); }
+        return;
       }
       return;
     }
